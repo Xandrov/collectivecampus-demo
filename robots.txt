@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# Prototype staged for client review only.
+# The live site is https://collectivecampus.io/

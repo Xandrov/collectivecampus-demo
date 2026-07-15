@@ -1,0 +1,1083 @@
+<!-- Prototype — not affiliated with or authorised by Collective Campus. Built for proposal purposes. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Consulting and Training | Collective Campus</title>
+<meta name="description" content="We're an AI automation consulting and training firm helping organizations across the globe do more with less.">
+<!-- Prototype staged publicly for client review — noindex so this copy can never compete with
+     the live site in search. The audit page recommends exactly this for the real staging build. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://collectivecampus.io/">
+<meta name="theme-color" content="#222B38">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Collective Campus">
+<meta property="og:title" content="AI Automation Consulting and Training | Collective Campus">
+<meta property="og:description" content="We're an AI automation consulting and training firm helping organizations across the globe do more with less.">
+<meta property="og:url" content="https://collectivecampus.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Automation Consulting and Training | Collective Campus">
+<meta name="twitter:description" content="We're an AI automation consulting and training firm helping organizations across the globe do more with less.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Structured data. The live site ships zero JSON-LD (script[type="application/ld+json"] returns empty) —
+     this block alone is net-new upside for Google rich results and AI-search citation. -->
+<!-- Illustrative — confirm with client: verify the official sameAs profile URLs before launch. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://collectivecampus.io/#organization",
+      "name": "Collective Campus",
+      "url": "https://collectivecampus.io/",
+      "description": "We're an AI automation consulting and training firm helping organizations across the globe do more with less.",
+      "slogan": "Innovate or die",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Melbourne",
+        "addressCountry": "AU"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "1800 577 346",
+          "contactType": "customer service",
+          "url": "https://collectivecampus.io/contact"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/collective-campus"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://collectivecampus.io/#website",
+      "url": "https://collectivecampus.io/",
+      "name": "Collective Campus",
+      "publisher": { "@id": "https://collectivecampus.io/#organization" }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://collectivecampus.io/#services",
+      "name": "AI & Automation services",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Service",
+            "name": "Process Audit & AI Strategy",
+            "url": "https://collectivecampus.io/process-audit-ai-strategy-collective-campus",
+            "description": "Develop a tailored AI adoption plan that aligns with your business objectives and identifies high-impact automation opportunities.",
+            "provider": { "@id": "https://collectivecampus.io/#organization" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Service",
+            "name": "Process Automation",
+            "url": "https://collectivecampus.io/workflow-automation-ai-collective-campus",
+            "description": "Implement AI-driven solutions to automate repetitive tasks, reduce errors, and increase operational efficiency across departments.",
+            "provider": { "@id": "https://collectivecampus.io/#organization" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Service",
+            "name": "AI Training",
+            "url": "https://collectivecampus.io/ai-skills-training-and-workshops-for-teams-collective-campus",
+            "description": "Equip your team with the knowledge and skills needed to effectively work alongside AI technologies and drive innovation.",
+            "provider": { "@id": "https://collectivecampus.io/#organization" }
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   SHARED DESIGN TOKENS — copied verbatim from the pitch brief
+   ============================================================ */
+:root{
+  /* brand — extracted from live collectivecampus.io */
+  --teal:#22A896; --teal-600:#1B8A7B; --teal-050:#EAF7F5;
+  --navy:#222B38; --navy-800:#2C3745; --navy-600:#3B444B;
+  --ink:#1A2029; --body:#4B545F; --muted:#82919D;
+  --paper:#FFFFFF; --paper-alt:#F7F9FA; --line:#E3E8EC;
+  --radius:14px; --radius-sm:8px;
+  --maxw:1180px;
+  --step--1:0.9375rem; --step-0:1.0625rem; --step-1:1.25rem;
+  --step-2:1.75rem; --step-3:2.25rem; --step-4:3rem; --step-5:3.75rem;
+  --font-display:'Archivo',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+}
+/* Supplementary tokens (additive — the block above is untouched).
+   --teal-text passes WCAG AA (4.5:1+) for small text on white; the
+   raw brand teal does not, so it is reserved for large text and dark surfaces. */
+:root{
+  --teal-text:#177063;
+  --teal-200:#7EE0D2;
+  --footer-bg:#171D26;
+}
+
+/* ---------- reset / base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  font-size:var(--step-0);            /* 17px — live site ships Arial 14px */
+  line-height:1.65;
+  color:var(--body);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);line-height:1.15;font-weight:700}
+a{color:var(--teal-text)}
+ul{list-style:none}
+svg{display:block}
+:focus-visible{outline:3px solid var(--teal-600);outline-offset:2px;border-radius:2px}
+.dark :focus-visible{outline-color:var(--teal-200)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- layout primitives ---------- */
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.section{padding-block:clamp(3.5rem,8vw,6.25rem);scroll-margin-top:90px}
+.section-alt{background:var(--paper-alt)}
+.dark{background:var(--navy);color:#D2DAE2}
+.dark h2,.dark h3{color:#fff}
+.sec-head{max-width:780px;margin-bottom:clamp(1.75rem,4vw,3rem)}
+.sec-title{font-size:clamp(1.75rem,1.2rem + 1.9vw,var(--step-3));letter-spacing:-.01em;margin-top:.6rem}
+.eyebrow{display:block;font:600 .8125rem/1 var(--font-body);letter-spacing:.15em;text-transform:uppercase;color:var(--teal-text)}
+.dark .eyebrow{color:var(--teal)}
+.lede{margin-top:1rem;max-width:65ch}
+
+/* ---------- buttons & links ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font:600 1rem/1 var(--font-body);
+  padding:.95rem 1.55rem;border-radius:var(--radius-sm);
+  text-decoration:none;border:1px solid transparent;cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;
+}
+.btn-primary{background:var(--teal);color:var(--navy)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(34,168,150,.35)}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:var(--navy-800)}
+.btn-caps{text-transform:uppercase;letter-spacing:.09em;font-size:.9rem}
+.tlink{font-weight:600;color:var(--teal-text);text-decoration:none}
+.tlink::after{content:"\2192";margin-left:.4rem}
+.tlink:hover{text-decoration:underline}
+.dark .tlink{color:var(--teal-200)}
+
+/* ---------- skip link ---------- */
+.skip{position:absolute;left:-999px;top:0;z-index:100;background:var(--navy);color:#fff;padding:.8rem 1.3rem;border-radius:0 0 var(--radius-sm) 0;text-decoration:none;font-weight:600}
+.skip:focus{left:0}
+
+/* ---------- screen-reader-only utility ---------- */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ============================================================
+   HEADER / NAV — identical markup across all three pages
+   ============================================================ */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:1rem;max-width:var(--maxw);margin-inline:auto;padding:.85rem clamp(1.25rem,4vw,2.5rem);position:relative}
+.logo{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);font:700 .92rem/1.15 var(--font-display);letter-spacing:.14em}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--navy);position:relative;flex:none}
+.logo-mark::after{content:"";position:absolute;right:6px;bottom:6px;width:11px;height:11px;border-radius:3px;background:var(--teal)}
+.logo span{display:block}
+/* self-contained: shared nav/footer must not depend on the host page's reset */
+.nav-menu,.nav-menu ul,.dd,.dd-mega ul,.f-grid ul,.f-bottom ul{list-style:none}
+
+.nav-menu{display:none;align-items:center;gap:.15rem;margin-left:auto}
+.nav-top{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font:500 .95rem/1 var(--font-body);color:var(--ink);
+  background:none;border:0;padding:.65rem .8rem;border-radius:var(--radius-sm);cursor:pointer;
+}
+.nav-top:hover{background:var(--paper-alt);color:var(--teal-text)}
+.chev{width:10px;height:10px;flex:none;transition:transform .15s ease}
+.has-dd.open > .nav-top .chev{transform:rotate(180deg)}
+
+.dd{
+  display:none;position:absolute;top:calc(100% + 8px);left:0;
+  min-width:300px;background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--radius-sm);box-shadow:0 20px 44px rgba(26,32,41,.14);
+  padding:.6rem;z-index:60;
+}
+.dd a{display:block;padding:.55rem .8rem;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.95rem}
+.dd a:hover{background:var(--teal-050);color:var(--teal-text)}
+.dd-right{left:auto;right:0}
+.dd-mega{min-width:620px;max-width:min(660px,calc(100vw - 2rem));left:50%;transform:translateX(-50%);grid-template-columns:1fr 1fr;gap:.25rem 1rem;padding:1rem}
+.dd-label{font:600 .72rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text);padding:.5rem .8rem .35rem}
+
+.nav-phone{display:none;font:600 .95rem var(--font-body);color:var(--ink);text-decoration:none;white-space:nowrap;padding:.5rem .25rem}
+.nav-phone:hover{color:var(--teal-text)}
+.nav-cta{padding:.7rem 1.15rem;font-size:.92rem;margin-left:auto}
+
+.nav-toggle{
+  display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+  width:44px;height:44px;padding:10px;background:none;border:1px solid var(--line);
+  border-radius:var(--radius-sm);cursor:pointer;
+}
+.nav-toggle span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+body.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.nav-open .nav-toggle span:nth-child(2){opacity:0}
+body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* mobile menu */
+@media (max-width:1079.98px){
+  .nav-cta{margin-left:auto}
+  .nav-menu{
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--paper);border-bottom:1px solid var(--line);
+    box-shadow:0 28px 44px rgba(26,32,41,.16);
+    padding:.5rem clamp(1.25rem,4vw,2.5rem) 1.75rem;
+    max-height:calc(100vh - 66px);overflow:auto;
+    flex-direction:column;align-items:stretch;gap:0;
+  }
+  body.nav-open .nav-menu{display:flex}
+  .nav-menu > li{border-bottom:1px solid var(--line)}
+  .nav-menu > li:last-child{border-bottom:0}
+  .nav-top{width:100%;justify-content:space-between;padding:.95rem 0;font-size:1.05rem;border-radius:0}
+  .nav-top:hover{background:none}
+  .dd,.dd-mega{position:static;min-width:0;max-width:none;width:auto;border:0;box-shadow:none;padding:0 0 1rem;transform:none}
+  .has-dd.open > .dd{display:block}
+  .has-dd.open > .dd-mega{display:grid;grid-template-columns:1fr}
+  .nav-mobile-extra{padding-top:1rem}
+  .nav-mobile-extra a{display:inline-flex;font-weight:600;color:var(--ink);text-decoration:none;padding:.5rem 0}
+}
+/* desktop menu */
+@media (min-width:1080px){
+  .nav-menu{display:flex}
+  .nav-toggle{display:none}
+  .has-dd{position:relative}
+  .has-dd:hover > .dd,.has-dd:focus-within > .dd,.has-dd.open > .dd{display:block}
+  .has-dd:hover > .dd-mega,.has-dd:focus-within > .dd-mega,.has-dd.open > .dd-mega{display:grid}
+  .nav-mobile-extra{display:none}
+}
+@media (min-width:1240px){
+  .nav-phone{display:inline-flex}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero-inner{position:relative;z-index:1;padding-block:clamp(4rem,10vw,7.5rem);max-width:720px}
+.hero .eyebrow{color:var(--teal);margin-bottom:1.1rem}
+.hero h1{font-size:clamp(2.15rem,1.35rem + 3.6vw,var(--step-5));letter-spacing:-.015em;color:#fff;max-width:16ch}
+.hero h1 .hl{color:var(--teal)}
+.hero-sub{margin-top:1.35rem;font-size:clamp(1.0625rem,1rem + .45vw,1.25rem);line-height:1.6;color:#C6D0D9;max-width:56ch}
+.hero-ctas{margin-top:2.4rem;display:flex;gap:1rem;flex-wrap:wrap}
+.hero-art{position:absolute;right:-70px;bottom:-50px;width:min(48vw,620px);height:auto;pointer-events:none}
+@media (max-width:960px){.hero-art{display:none}}
+
+/* ============================================================
+   THE BRIDGE / OUR MISSION
+   ============================================================ */
+.mission-statement{
+  font-family:var(--font-display);font-weight:600;color:var(--ink);
+  font-size:clamp(1.55rem,1.05rem + 2.1vw,var(--step-3));
+  line-height:1.28;letter-spacing:-.01em;max-width:26ch;margin-top:.75rem;
+}
+.mission-statement .hl{color:var(--teal-600)}
+.mission-copy{margin-top:1.5rem;max-width:70ch}
+.mission-copy p + p{margin-top:1rem}
+.bridge{display:grid;grid-template-columns:1fr auto 1fr;gap:1.25rem;align-items:stretch;margin-top:clamp(2rem,5vw,3.25rem)}
+.bridge-col{border:1px solid var(--line);border-radius:var(--radius);padding:1.75rem;display:flex;flex-direction:column;gap:.7rem}
+.bridge-col h3{font-size:var(--step-1)}
+.bridge-col p{font-size:var(--step--1)}
+.bridge-col .tlink{margin-top:auto;font-size:var(--step--1)}
+.bridge-then{background:var(--paper-alt)}
+.bridge-now{background:var(--teal-050);border-color:#C8E6E0}
+.bridge-kicker{font:600 .75rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text)}
+.bridge-join{display:flex;align-items:center;justify-content:center}
+.bridge-join svg{width:56px;height:auto}
+@media (max-width:820px){
+  .bridge{grid-template-columns:1fr}
+  .bridge-join svg{transform:rotate(90deg);width:40px}
+}
+
+/* ============================================================
+   FEATURED IN
+   ============================================================ */
+.press{display:flex;flex-wrap:wrap;gap:1.1rem 2.6rem;align-items:center;margin-top:1.75rem}
+.press a{font-family:var(--font-display);color:var(--body);text-decoration:none;white-space:nowrap}
+.press a:hover{color:var(--teal-text);text-decoration:underline}
+.press a::after{content:"\2197";font-size:.72em;margin-left:.3rem;vertical-align:.15em}
+.pw-1{font-weight:700;font-size:1.08rem;letter-spacing:.01em}
+.pw-2{font-weight:700;font-size:1.02rem;letter-spacing:-.02em}
+.pw-3{font-weight:600;font-size:1rem;text-transform:lowercase}
+.pw-4{font-weight:700;font-size:.92rem;text-transform:uppercase;letter-spacing:.1em}
+.pw-5{font-weight:600;font-size:1.02rem}
+.pw-6{font-weight:600;font-size:.88rem;text-transform:uppercase;letter-spacing:.14em}
+.pw-7{font-weight:600;font-size:1rem;letter-spacing:.02em}
+.press-note{margin-top:1.25rem;font-size:var(--step--1)}
+
+/* ============================================================
+   SERVICES / CARDS
+   ============================================================ */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+@media (max-width:920px){.cards3{grid-template-columns:1fr}}
+.svc-card{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);
+  padding:1.85rem;display:flex;flex-direction:column;gap:.9rem;
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.svc-card:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 14px 34px rgba(26,32,41,.08)}
+.svc-top{display:flex;align-items:center;justify-content:space-between}
+.svc-icon{width:46px;height:46px;border-radius:12px;background:var(--teal-050);color:var(--teal-600);display:flex;align-items:center;justify-content:center}
+.svc-icon svg{width:24px;height:24px}
+.svc-num{font:700 .85rem var(--font-display);letter-spacing:.12em;color:var(--muted)}
+.svc-card h3{font-size:var(--step-1)}
+.svc-card p{font-size:var(--step--1);flex-grow:1}
+
+/* ============================================================
+   INNOVATION & TRAINING (dark)
+   ============================================================ */
+.split{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,3.5rem);align-items:start}
+@media (max-width:920px){.split{grid-template-columns:1fr}}
+.split-intro p + p{margin-top:1rem}
+.linkcols{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media (max-width:640px){.linkcols{grid-template-columns:1fr}}
+.linkcard{background:var(--navy-800);border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:1.5rem}
+.linkcard h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.6rem}
+.linkcard a{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  color:#fff;text-decoration:none;font-size:.95rem;
+  padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.09);
+}
+.linkcard li:last-child a{border-bottom:0}
+.linkcard a::after{content:"\2192";color:var(--teal);flex:none}
+.linkcard a:hover{color:var(--teal-200)}
+.split .tlink{display:inline-block;margin-top:1.5rem}
+
+/* ============================================================
+   CASE STUDIES
+   ============================================================ */
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+@media (max-width:920px){.cs-grid{grid-template-columns:1fr}}
+.cs-card{
+  background:var(--navy);border-radius:var(--radius);padding:1.85rem;
+  min-height:230px;display:flex;flex-direction:column;gap:.75rem;
+  text-decoration:none;transition:transform .15s ease,box-shadow .15s ease;
+}
+.cs-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(26,32,41,.22)}
+.cs-kicker{font:600 .75rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.cs-card h3{color:#fff;font-size:var(--step-1);max-width:16ch}
+.cs-link{margin-top:auto;color:var(--teal-200);font-weight:600;font-size:var(--step--1)}
+.cs-link::after{content:"\2192";margin-left:.4rem}
+.cs-more{margin-top:1.75rem}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+@media (max-width:920px){.tst-grid{grid-template-columns:1fr}}
+.tst{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.9rem;display:flex;flex-direction:column}
+.tst::before{content:"\201C";font-family:var(--font-display);font-weight:700;font-size:3rem;line-height:.5;color:var(--teal-600);margin-bottom:.9rem}
+.tst blockquote p{font-size:var(--step--1)}
+.tst figcaption{margin-top:1.25rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:var(--step--1)}
+.tst figcaption strong{display:block;color:var(--ink);font-family:var(--font-display)}
+
+/* ============================================================
+   CLIENT LOGOS
+   ============================================================ */
+.logos-caption{text-align:center;font-size:var(--step--1);color:var(--body)}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:1.1rem 2.6rem;margin-top:1.9rem;max-width:980px;margin-inline:auto}
+.logos li{font:600 .98rem var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--body);white-space:nowrap}
+
+/* ============================================================
+   ARTICLES
+   ============================================================ */
+.art-card{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);
+  padding:1.7rem;display:flex;flex-direction:column;gap:.85rem;
+  transition:transform .15s ease,border-color .15s ease;
+}
+.art-card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.tag{align-self:flex-start;background:var(--teal-050);color:var(--teal-text);font:600 .72rem/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;padding:.38rem .65rem;border-radius:999px}
+.art-card h3{font-size:1.15rem;line-height:1.3}
+.art-card .tlink{margin-top:auto;font-size:var(--step--1)}
+
+/* ============================================================
+   EBOOK
+   ============================================================ */
+.ebook-panel{
+  background:var(--teal-050);border:1px solid #C8E6E0;border-radius:var(--radius);
+  padding:clamp(1.75rem,4.5vw,3.25rem);
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(1.75rem,4vw,3rem);align-items:center;
+}
+@media (max-width:760px){.ebook-panel{grid-template-columns:1fr;justify-items:start}}
+.book{
+  width:186px;aspect-ratio:3/4;flex:none;
+  background:linear-gradient(155deg,var(--navy) 0%,var(--navy-800) 100%);
+  border-radius:5px 12px 12px 5px;position:relative;
+  padding:1.15rem 1.15rem 1rem 1.5rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:14px 18px 34px rgba(26,32,41,.22);
+}
+.book::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.16)}
+.book-bar{width:34px;height:5px;border-radius:3px;background:var(--teal)}
+.book-title{font:700 .93rem/1.3 var(--font-display);color:#fff;letter-spacing:.01em}
+.book-brand{font:600 .55rem/1 var(--font-body);letter-spacing:.2em;color:rgba(255,255,255,.6);text-transform:uppercase}
+.ebook-copy h2{font-size:clamp(1.55rem,1.1rem + 1.6vw,var(--step-2));max-width:22ch}
+.ebook-copy p{margin-top:.9rem;max-width:56ch}
+.ebook-ctas{margin-top:1.6rem;display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center}
+
+/* ============================================================
+   FINAL CTA
+   ============================================================ */
+.cta-final{position:relative;overflow:hidden;text-align:center}
+.cta-final .wrap{position:relative;z-index:1;max-width:760px}
+.cta-final h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,var(--step-4));color:#fff}
+.cta-final p{margin-top:1rem;color:#C6D0D9;font-size:var(--step-1)}
+.cta-final .hero-ctas{justify-content:center}
+.cta-glow{position:absolute;left:50%;top:-260px;transform:translateX(-50%);width:720px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(34,168,150,.22),transparent 70%);pointer-events:none}
+
+/* ============================================================
+   FOOTER — identical markup across all three pages
+   ============================================================ */
+.site-footer{background:var(--footer-bg);color:#C3CDD6;font-size:var(--step--1)}
+.f-top{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;padding-block:2.5rem 2rem;border-bottom:1px solid rgba(255,255,255,.09)}
+.f-brand{display:flex;align-items:center;gap:.65rem;color:#fff;font:700 .92rem/1.15 var(--font-display);letter-spacing:.14em;text-decoration:none}
+.f-tagline{font:700 .9rem/1 var(--font-display);letter-spacing:.22em;color:var(--teal)}
+.f-phone{color:#fff;font-weight:600;text-decoration:none}
+.f-phone:hover{color:var(--teal-200)}
+.f-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding-block:2.5rem}
+@media (max-width:920px){.f-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.f-grid{grid-template-columns:1fr}}
+.f-col h3{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:#8FA0AD;margin-bottom:.9rem}
+.f-col h4{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:#8FA0AD;margin:1.1rem 0 .5rem}
+.f-col li{margin-bottom:.45rem}
+.f-col a{color:#C3CDD6;text-decoration:none}
+.f-col a:hover{color:#fff;text-decoration:underline}
+.f-bottom{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;justify-content:space-between;padding-block:1.5rem 2rem;border-top:1px solid rgba(255,255,255,.09)}
+.f-bottom ul{display:flex;flex-wrap:wrap;gap:1.5rem}
+.f-bottom a{color:#C3CDD6;text-decoration:none}
+.f-bottom a:hover{color:#fff;text-decoration:underline}
+.f-credit{color:#8FA0AD}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ HEADER — one navbar only. The live site ships a second, leftover
+     Flowbase template navbar (Link 1/2/3, Pricing, Sign In → "#") on every page; removed. ============ -->
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="logo" href="/" aria-label="Collective Campus — home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span>COLLECTIVE<br>CAMPUS</span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="nav-menu" id="nav-menu">
+        <li class="has-dd">
+          <button class="nav-top" type="button" aria-expanded="false" aria-controls="dd-ai">
+            AI &amp; Automation
+            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dd" id="dd-ai">
+            <li><a href="/process-audit-ai-strategy-collective-campus">Process Audit &amp; AI Strategy</a></li>
+            <li><a href="/workflow-automation-ai-collective-campus">Workflow Automation</a></li>
+            <li><a href="/ai-skills-training-and-workshops-for-teams-collective-campus">AI Training</a></li>
+            <li><a href="/innovate/ai-strategy">AI Strategy</a></li>
+          </ul>
+        </li>
+        <li class="has-dd">
+          <button class="nav-top" type="button" aria-expanded="false" aria-controls="dd-innovation">
+            Innovation &amp; Training
+            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <!-- Mega menu. Live-site fixes: "Web3 Strategy" pointed at /innovate/ai-strategy and
+               "Public Sector Innovation" at /legal-services — both mis-links removed.
+               The stale "Remote working COVID-19" nav item is retired. -->
+          <div class="dd dd-mega" id="dd-innovation">
+            <div class="dd-group">
+              <p class="dd-label">Innovation programs</p>
+              <ul>
+                <li><a href="/innovate/corporate-accelerator">Corporate Accelerators</a></li>
+                <li><a href="/innovate/corporate-startup-partnerships">Corporate Startup Partnerships</a></li>
+                <li><a href="/innovate/corporate-hackathons">Corporate Hackathons</a></li>
+                <li><a href="/innovate/innovation-culture-change">Innovation Culture Change</a></li>
+                <li><a href="/innovate/growth-strategy">Growth Strategy</a></li>
+                <li><a href="/legal-services">Legal Academy</a></li>
+              </ul>
+            </div>
+            <div class="dd-group">
+              <p class="dd-label">Training &amp; keynotes</p>
+              <ul>
+                <li><a href="/training/agile">Agile</a></li>
+                <li><a href="/training/corporate-innovation">Corporate Innovation</a></li>
+                <li><a href="/training/customer-experience">Customer Experience</a></li>
+                <li><a href="/training/design-thinking">Design Thinking</a></li>
+                <li><a href="/training/digital-skills">Digital Skills</a></li>
+                <li><a href="/training/lean-startup">Lean Startup</a></li>
+                <li><a href="/training/productivity-training-consulting-4dayworkweek-6hourworkday">Productivity &amp; Time Management</a></li>
+                <li><a href="/corporate-innovation-keynote-speaker">Keynotes</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="has-dd">
+          <button class="nav-top" type="button" aria-expanded="false" aria-controls="dd-resources">
+            Resources
+            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dd dd-right" id="dd-resources">
+            <li><a href="/resources">All resources</a></li>
+            <li><a href="/blog">Articles</a></li>
+            <li><a href="/books">Ebooks</a></li>
+            <li><a href="/email-courses">Email courses</a></li>
+            <li><a href="/podcast">Podcast</a></li>
+            <li><a href="/tools">Tools</a></li>
+          </ul>
+        </li>
+        <li class="has-dd">
+          <button class="nav-top" type="button" aria-expanded="false" aria-controls="dd-company">
+            Company
+            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dd dd-right" id="dd-company">
+            <li><a href="/about">About us</a></li>
+            <li><a href="/work">Case studies</a></li>
+            <li><a href="/media">Media</a></li>
+            <li><a href="/join-our-team">Join our team</a></li>
+            <li><a href="/subscribe">Subscribe</a></li>
+            <li><a href="/contact">Contact us</a></li>
+          </ul>
+        </li>
+        <li class="nav-mobile-extra">
+          <a href="tel:1800577346">Call 1800&nbsp;577&nbsp;346</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Confirm which number is primary — nav and footer disagree -->
+    <a class="nav-phone" href="tel:1800577346">1800 577 346</a>
+    <!-- Live-site fix: "Contact us" linked to "#" in both nav and footer. Now a real link. -->
+    <a class="btn btn-primary nav-cta" href="/contact">Contact us</a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<noscript>
+<style>
+  .nav-toggle{display:none!important}
+  @media (max-width:1079.98px){
+    .nav-menu{display:flex!important;position:static;flex-direction:column;align-items:stretch;box-shadow:none;max-height:none}
+    .dd{display:block!important}
+    .dd-mega{display:grid!important;grid-template-columns:1fr}
+  }
+</style>
+</noscript>
+
+<main id="main">
+
+  <!-- ============ 1. HERO — the page's single H1 (the live homepage has three) ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero-art" viewBox="0 0 620 560" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#22A896" stroke-width="1.5">
+        <path d="M20 480 C150 480 160 356 290 356 C420 356 430 232 560 232" stroke-opacity=".5"/>
+        <path d="M20 396 C140 396 160 272 300 272 C440 272 450 148 590 148" stroke-opacity=".25" stroke-dasharray="2 8"/>
+        <path d="M70 552 C200 552 210 440 340 440 C470 440 480 320 610 320" stroke-opacity=".16"/>
+      </g>
+      <g fill="#22A896">
+        <circle cx="290" cy="356" r="5"/>
+        <circle cx="560" cy="232" r="7"/>
+        <circle cx="300" cy="272" r="4" opacity=".7"/>
+        <circle cx="340" cy="440" r="4" opacity=".5"/>
+      </g>
+      <g fill="none" stroke="#FFFFFF" stroke-opacity=".3">
+        <circle cx="560" cy="232" r="17"/>
+        <circle cx="290" cy="356" r="12"/>
+      </g>
+      <g fill="#FFFFFF" fill-opacity=".16">
+        <circle cx="420" cy="60" r="2"/><circle cx="460" cy="60" r="2"/><circle cx="500" cy="60" r="2"/><circle cx="540" cy="60" r="2"/><circle cx="580" cy="60" r="2"/>
+        <circle cx="420" cy="96" r="2"/><circle cx="460" cy="96" r="2"/><circle cx="500" cy="96" r="2"/><circle cx="540" cy="96" r="2"/><circle cx="580" cy="96" r="2"/>
+        <circle cx="420" cy="132" r="2"/><circle cx="460" cy="132" r="2"/><circle cx="500" cy="132" r="2"/><circle cx="540" cy="132" r="2"/><circle cx="580" cy="132" r="2"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="eyebrow">AI automation consulting and training</span>
+        <h1 id="hero-title">Unlock Efficiency and Growth with <span class="hl">AI&nbsp;&amp;&nbsp;Automation</span></h1>
+        <p class="hero-sub">We help forward-thinking companies adopt AI across their value chain—cutting costs, saving time, boosting reach, and driving real revenue growth.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-caps" href="/contact">Find out more</a>
+          <a class="btn btn-ghost" href="#services">Explore our AI services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. THE BRIDGE / OUR MISSION ============
+       Live-site fix: the heading below appears on the current homepage as "OIUR MISSION" — in an <h1>.
+       Spelled correctly here, and demoted to the H2 it should be. -->
+  <section class="section" id="mission" aria-labelledby="mission-title">
+    <div class="wrap">
+      <h2 class="eyebrow" id="mission-title">Our Mission</h2>
+      <p class="mission-statement">For over a decade, we've taught organisations how to change.<br><span class="hl">AI is what changed.</span></p>
+      <div class="mission-copy">
+        <p>At Collective Campus, we specialize in transforming businesses through AI automation. Our mission is to help organizations harness the power of artificial intelligence to streamline operations, enhance customer experiences, and unlock new growth opportunities.</p>
+        <p>That mission didn't start with AI. It started with accelerators, hackathons and capability training for organisations like Charter Hall, MetLife and Sportsbet — ten years of helping large companies adopt new ways of working. The technology is new. The discipline behind it isn't.</p>
+      </div>
+
+      <div class="bridge">
+        <div class="bridge-col bridge-then">
+          <p class="bridge-kicker">The foundation</p>
+          <h3>Innovation &amp; Training</h3>
+          <p>A decade of corporate accelerators, hackathons, startup partnerships and capability training — teaching organisations to question how work gets done.</p>
+          <a class="tlink" href="#innovation">See the programs</a>
+        </div>
+        <div class="bridge-join" aria-hidden="true">
+          <svg viewBox="0 0 64 24" focusable="false">
+            <path d="M2 12h48" fill="none" stroke="#1B8A7B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M44 4l12 8-12 8" fill="none" stroke="#1B8A7B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="bridge-col bridge-now">
+          <p class="bridge-kicker">The practice today</p>
+          <h3>AI &amp; Automation</h3>
+          <p>Process audits, workflow automation and AI training — the same change discipline, applied to the technology now reshaping how work gets done.</p>
+          <a class="tlink" href="#services">See the services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. FEATURED IN ============
+       Live-site fix: 3 of these 7 links are broken by a markdown paste artifact — the href fields
+       contain "](" plus the URL twice. All 7 below use the correct, working targets. -->
+  <section class="section section-alt" id="featured-in" aria-labelledby="press-title">
+    <div class="wrap">
+      <h2 class="eyebrow" id="press-title">Featured in</h2>
+      <div class="press">
+        <a class="pw-1" href="https://hbr.org/2018/12/the-case-for-the-6-hour-workday" target="_blank" rel="noopener">Harvard Business Review</a>
+        <a class="pw-2" href="https://blogs.wsj.com/cio/2018/12/14/what-your-ceo-is-reading-tune-in-turn-on-get-comfy-six-hour-workday-ghosting/" target="_blank" rel="noopener">Wall Street Journal</a>
+        <a class="pw-3" href="https://www.news.com.au/finance/work/at-work/startup-founder-says-employees-should-only-work-sixhour-days/news-story/a14d797fd728728e2c0b24210e4476cd" target="_blank" rel="noopener">news.com.au</a>
+        <a class="pw-4" href="https://www.dailymail.co.uk/news/article-6718493/Entrepreneur-trials-shorter-working-hours-office-sees-huge-surge-productivity.html" target="_blank" rel="noopener">Daily Mail</a>
+        <a class="pw-5" href="https://au.finance.yahoo.com/news/miracle-effects-5-hour-working-day-061608532.html" target="_blank" rel="noopener">Yahoo Finance</a>
+        <a class="pw-6" href="https://www.nzherald.co.nz/business/news/article.cfm?c_id=3&amp;objectid=12205087" target="_blank" rel="noopener">NZ Herald</a>
+        <a class="pw-7" href="https://www.techinasia.com/six-hour-workday-team-happier-productive" target="_blank" rel="noopener">Tech in Asia</a>
+      </div>
+      <p class="press-note">Global coverage of the Collective Campus six-hour workday experiment.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. WHAT WE OFFER — the three AI services ============ -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">AI &amp; Automation</span>
+        <h2 class="sec-title" id="services-title">What we offer</h2>
+      </div>
+      <div class="cards3">
+        <article class="svc-card">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+                <rect x="3" y="14" width="8" height="7" rx="1.5"/>
+                <circle cx="16.5" cy="16.5" r="3.5"/>
+                <path d="M19.2 19.2 22 22M14 3h6M14 7h4"/>
+              </svg>
+            </span>
+            <span class="svc-num" aria-hidden="true">01</span>
+          </div>
+          <h3>Process Audit &amp; AI Strategy</h3>
+          <p>Develop a tailored AI adoption plan that aligns with your business objectives and identifies high-impact automation opportunities.</p>
+          <a class="tlink" href="/process-audit-ai-strategy-collective-campus">Learn more<span class="visually-hidden"> about Process Audit &amp; AI Strategy</span></a>
+        </article>
+        <article class="svc-card">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M20 12a8 8 0 1 1-2.3-5.6"/>
+                <path d="M20 3v4h-4"/>
+                <circle cx="12" cy="12" r="2.5"/>
+              </svg>
+            </span>
+            <span class="svc-num" aria-hidden="true">02</span>
+          </div>
+          <!-- Naming note: the live page calls this "Process Automation"; the live nav calls it
+               "Workflow Automation". Confirm the preferred name with the client. -->
+          <h3>Process Automation</h3>
+          <p>Implement AI-driven solutions to automate repetitive tasks, reduce errors, and increase operational efficiency across departments.</p>
+          <a class="tlink" href="/workflow-automation-ai-collective-campus">Learn more<span class="visually-hidden"> about Process Automation</span></a>
+        </article>
+        <article class="svc-card">
+          <div class="svc-top">
+            <span class="svc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 4 2 8.5 12 13l10-4.5L12 4z"/>
+                <path d="M6 10.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/>
+                <path d="M22 8.5V14"/>
+              </svg>
+            </span>
+            <span class="svc-num" aria-hidden="true">03</span>
+          </div>
+          <h3>AI Training</h3>
+          <p>Equip your team with the knowledge and skills needed to effectively work alongside AI technologies and drive innovation.</p>
+          <a class="tlink" href="/ai-skills-training-and-workshops-for-teams-collective-campus">Learn more<span class="visually-hidden"> about AI Training</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. INNOVATION & TRAINING — the credibility foundation ============
+       Note for the client: every URL in this section already exists on the live site —
+       the proposed navigation restructure requires zero redirects. -->
+  <section class="section dark" id="innovation" aria-labelledby="innovation-title">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-intro">
+          <span class="eyebrow">Innovation &amp; Training</span>
+          <h2 class="sec-title" id="innovation-title">The track record behind the AI practice</h2>
+          <p class="lede">Before AI automation, there was a decade of corporate innovation: accelerators, hackathons, startup partnerships and capability training for organisations like BNZ, Telstra, Clifford Chance and Standard Chartered — including Australia's first accelerator program for property technology start-ups, with Charter Hall.</p>
+          <p>None of it is legacy. Teaching large organisations to adopt new ways of working is exactly what AI adoption demands — these programs are why clients trust us with it.</p>
+          <a class="tlink" href="/contact">Talk to us about a program</a>
+        </div>
+        <div class="linkcols">
+          <div class="linkcard">
+            <h3>Innovation programs</h3>
+            <ul>
+              <li><a href="/innovate/corporate-accelerator">Corporate Accelerators</a></li>
+              <li><a href="/innovate/corporate-startup-partnerships">Corporate Startup Partnerships</a></li>
+              <li><a href="/innovate/corporate-hackathons">Corporate Hackathons</a></li>
+              <li><a href="/innovate/innovation-culture-change">Innovation Culture Change</a></li>
+              <li><a href="/innovate/growth-strategy">Growth Strategy</a></li>
+              <li><a href="/legal-services">Legal Academy</a></li>
+            </ul>
+          </div>
+          <div class="linkcard">
+            <h3>Training &amp; keynotes</h3>
+            <ul>
+              <li><a href="/training/agile">Agile</a></li>
+              <li><a href="/training/corporate-innovation">Corporate Innovation</a></li>
+              <li><a href="/training/customer-experience">Customer Experience</a></li>
+              <li><a href="/training/design-thinking">Design Thinking</a></li>
+              <li><a href="/training/digital-skills">Digital Skills</a></li>
+              <li><a href="/training/lean-startup">Lean Startup</a></li>
+              <li><a href="/training/productivity-training-consulting-4dayworkweek-6hourworkday">Productivity &amp; Time Management</a></li>
+              <li><a href="/corporate-innovation-keynote-speaker">Keynotes</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. CASE STUDIES ============
+       Live-site fix: "CORPORATE STARTUP PARTNERSHIP" appears twice on the current homepage
+       (duplicate card, different links) and "CASE STUDIES" is marked up as an H1. Both fixed. -->
+  <section class="section" id="case-studies" aria-labelledby="cs-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Case studies</span>
+        <h2 class="sec-title" id="cs-title">Selected work</h2>
+      </div>
+      <div class="cs-grid">
+        <a class="cs-card" href="/work">
+          <span class="cs-kicker">Partnership program</span>
+          <h3>Corporate Startup Partnership</h3>
+          <span class="cs-link">View the work</span>
+        </a>
+        <a class="cs-card" href="/work">
+          <span class="cs-kicker">Accelerator</span>
+          <h3>Corporate Startup Accelerator</h3>
+          <span class="cs-link">View the work</span>
+        </a>
+        <a class="cs-card" href="/work">
+          <span class="cs-kicker">Hackathon</span>
+          <h3>Corporate Hackathon</h3>
+          <span class="cs-link">View the work</span>
+        </a>
+      </div>
+      <p class="cs-more"><a class="tlink" href="/work">All case studies</a></p>
+    </div>
+  </section>
+
+  <!-- ============ 7. TESTIMONIALS — verbatim, attributed ============ -->
+  <section class="section section-alt" id="testimonials" aria-labelledby="tst-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Testimonials</span>
+        <h2 class="sec-title" id="tst-title">What clients say</h2>
+      </div>
+      <div class="tst-grid">
+        <figure class="tst">
+          <blockquote>
+            <p>We're delighted to have partnered with Collective Campus to create Australia's first accelerator program for property technology start-ups. They brought together the right network, focus, energy, structure and support mechanisms to make this program a remarkable success not only for Charter Hall but importantly for the participating start-ups.</p>
+          </blockquote>
+          <figcaption><strong>Aidan Coleman</strong> CTO at Charter Hall</figcaption>
+        </figure>
+        <figure class="tst">
+          <blockquote>
+            <p>Working with Collective Campus allowed us to test a new concept and build up a business case. Through multiple prototyping sessions, our team gained key insights around the validity of the problem, solution and business model. This helped us gain clarity and confidence around how to better serve our target market.</p>
+          </blockquote>
+          <figcaption><strong>Brenton Charnley</strong> Head of Innovation at MetLife</figcaption>
+        </figure>
+        <figure class="tst">
+          <blockquote>
+            <p>The legacy lives on from the lean startup training our innovation team did with Collective Campus. They now question everything, see things through a different lens and have started to spread that approach throughout the business.</p>
+          </blockquote>
+          <figcaption><strong>Leslie Barry</strong> Head of Innovation at Sportsbet</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. CLIENT LOGOS — text wordmarks; the live site's image logos ship 44/44 empty alt attributes ============ -->
+  <section class="section" id="clients" aria-labelledby="clients-title">
+    <div class="wrap">
+      <h2 class="logos-caption" id="clients-title">Just a few companies we've helped across the globe</h2>
+      <ul class="logos">
+        <li>BNZ</li>
+        <li>Lufthansa Technik</li>
+        <li>Charter Hall</li>
+        <li>MetLife</li>
+        <li>Sportsbet</li>
+        <li>Asahi</li>
+        <li>NAB</li>
+        <li>ASIC</li>
+        <li>Clifford Chance</li>
+        <li>Telstra</li>
+        <li>Fox Sports</li>
+        <li>Standard Chartered</li>
+        <li>Electrolux</li>
+        <li>BNP Paribas</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 9. LATEST ARTICLES ============ -->
+  <section class="section section-alt" id="articles" aria-labelledby="articles-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">From the blog</span>
+        <h2 class="sec-title" id="articles-title">Latest articles</h2>
+      </div>
+      <div class="cards3">
+        <article class="art-card">
+          <span class="tag">Artificial Intelligence</span>
+          <h3>How Local Australian Sports Clubs Can Find And Contact Hundreds Of Sponsors With AI</h3>
+          <a class="tlink" href="/blog">Read on the blog<span class="visually-hidden">: sports club sponsorship with AI</span></a>
+        </article>
+        <article class="art-card">
+          <span class="tag">Artificial Intelligence</span>
+          <h3>The Ultimate Guide To AI Automation For Real Estate Agencies</h3>
+          <a class="tlink" href="/blog">Read on the blog<span class="visually-hidden">: AI automation for real estate agencies</span></a>
+        </article>
+        <article class="art-card">
+          <span class="tag">Cybersecurity</span>
+          <h3>Essential Cybersecurity Tips For 2024</h3>
+          <a class="tlink" href="/blog">Read on the blog<span class="visually-hidden">: essential cybersecurity tips</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. EBOOK ============ -->
+  <section class="section" id="ebook" aria-labelledby="ebook-title">
+    <div class="wrap">
+      <div class="ebook-panel">
+        <!-- Illustrative — confirm with client: CSS-drawn cover stand-in, not the real ebook artwork. -->
+        <div class="book" aria-hidden="true">
+          <span class="book-bar"></span>
+          <span class="book-title">The Ultimate Guide to AI Automation in Real Estate</span>
+          <span class="book-brand">Collective Campus</span>
+        </div>
+        <div class="ebook-copy">
+          <span class="eyebrow">Ebook</span>
+          <h2 id="ebook-title">The Ultimate Guide to AI Automation in Real Estate</h2>
+          <p>From the Collective Campus ebook library. Also on the shelf: <em>100 DOs and DON'Ts</em> — drawn from "five years as an organization working on corporate innovation programs across the globe".</p>
+          <div class="ebook-ctas">
+            <a class="btn btn-primary" href="/books">Get the ebook</a>
+            <a class="tlink" href="/books">Browse all ebooks</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11. FINAL CTA ============ -->
+  <section class="section dark cta-final" id="contact-cta" aria-labelledby="cta-title">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">Get started</span>
+      <h2 id="cta-title">Do more with less.</h2>
+      <p>Talk to us about where AI and automation fit in your organisation.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary btn-caps" href="/contact">Contact us</a>
+        <a class="btn btn-ghost" href="tel:1800577346">Call 1800 577 346</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER — identical markup across all three pages ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-top">
+      <a class="f-brand" href="/" aria-label="Collective Campus — home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>COLLECTIVE<br>CAMPUS</span>
+      </a>
+      <p class="f-tagline">INNOVATE OR DIE</p>
+      <!-- Confirm which number is primary — nav and footer disagree -->
+      <a class="f-phone" href="tel:1800577346">1800 577 346</a>
+    </div>
+
+    <div class="f-grid">
+      <div class="f-col">
+        <h3>AI &amp; Automation</h3>
+        <ul>
+          <li><a href="/process-audit-ai-strategy-collective-campus">Process Audit &amp; AI Strategy</a></li>
+          <li><a href="/workflow-automation-ai-collective-campus">Workflow Automation</a></li>
+          <li><a href="/ai-skills-training-and-workshops-for-teams-collective-campus">AI Training</a></li>
+          <li><a href="/innovate/ai-strategy">AI Strategy</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Innovation &amp; Training</h3>
+        <ul>
+          <li><a href="/innovate/corporate-accelerator">Corporate Accelerators</a></li>
+          <li><a href="/innovate/corporate-startup-partnerships">Corporate Startup Partnerships</a></li>
+          <li><a href="/innovate/corporate-hackathons">Corporate Hackathons</a></li>
+          <li><a href="/innovate/innovation-culture-change">Innovation Culture Change</a></li>
+          <li><a href="/innovate/growth-strategy">Growth Strategy</a></li>
+          <li><a href="/legal-services">Legal Academy</a></li>
+          <li><a href="/corporate-innovation-keynote-speaker">Keynotes</a></li>
+        </ul>
+        <h4>Training</h4>
+        <ul>
+          <li><a href="/training/agile">Agile</a></li>
+          <li><a href="/training/corporate-innovation">Corporate Innovation</a></li>
+          <li><a href="/training/customer-experience">Customer Experience</a></li>
+          <li><a href="/training/design-thinking">Design Thinking</a></li>
+          <li><a href="/training/digital-skills">Digital Skills</a></li>
+          <li><a href="/training/lean-startup">Lean Startup</a></li>
+          <li><a href="/training/productivity-training-consulting-4dayworkweek-6hourworkday">Productivity &amp; Time Management</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="/resources">All resources</a></li>
+          <li><a href="/blog">Articles</a></li>
+          <li><a href="/books">Ebooks</a></li>
+          <li><a href="/email-courses">Email courses</a></li>
+          <li><a href="/podcast">Podcast</a></li>
+          <li><a href="/tools">Tools</a></li>
+          <li><a href="/subscribe">Subscribe</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/work">Case studies</a></li>
+          <li><a href="/media">Media</a></li>
+          <li><a href="/join-our-team">Join our team</a></li>
+          <li><a href="/contact">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+      <p class="f-credit">&copy; 2026 Collective Campus &middot; Prototype by Xandrov Labs</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var body = document.body;
+  var toggle = document.querySelector(".nav-toggle");
+  var menu = document.getElementById("nav-menu");
+
+  /* Mobile menu */
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      var open = body.classList.toggle("nav-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  /* Dropdowns — hover/focus-within handled by CSS on desktop;
+     click/tap toggling here for touch and mobile accordion. */
+  var items = Array.prototype.slice.call(document.querySelectorAll(".has-dd"));
+
+  function closeAll(except) {
+    items.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove("open");
+      var b = li.querySelector(".nav-top");
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  items.forEach(function (li) {
+    var btn = li.querySelector(".nav-top");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var isOpen = li.classList.toggle("open");
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (isOpen) closeAll(li);
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t instanceof Element && !t.closest(".has-dd") && !t.closest(".nav-toggle")) {
+      closeAll(null);
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    closeAll(null);
+    if (body.classList.contains("nav-open")) {
+      body.classList.remove("nav-open");
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

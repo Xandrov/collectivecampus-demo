@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<!-- Prototype — not affiliated with or authorised by Collective Campus. Built for proposal purposes. -->
+<!--
+  audit.html — "What we found before you hired us"
+  Prototype by Xandrov Labs · crawl of collectivecampus.io performed 2026-07-15
+  Every finding on this page quotes evidence verified in the live DOM. No invented metrics.
+  Demonstrated on this page (all absent from the live site today):
+    · exactly one <h1>            (fixes finding 06)
+    · JSON-LD: Article + BreadcrumbList  (fixes finding 07 — see the script block below the meta tags)
+    · one phone number sitewide   (fixes finding 12)
+    · two typefaces, not eleven   (fixes finding 09)
+    · 17px body copy              (fixes finding 10)
+    · every link resolves         (fixes findings 01, 03, 04, 05)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Audit: 14 Defects Found Live | Xandrov Labs</title>
+<meta name="description" content="We crawled collectivecampus.io on 15 July 2026 and documented 14 live defects — the client mentioned 3. Plus a 7-step migration plan that protects rankings and AI-search citations.">
+<!-- Prototype staged publicly for client review — noindex so this copy can never compete with
+     the live site in search. The audit page recommends exactly this for the real staging build. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://collectivecampus.io/audit">
+<meta name="theme-color" content="#222B38">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What we found before you hired us: a 14-defect live audit of collectivecampus.io">
+<meta property="og:description" content="You mentioned three issues. We documented fourteen — with the exact evidence from the live DOM, and a migration plan that needs zero redirects.">
+<meta property="og:url" content="https://collectivecampus.io/audit">
+<meta property="og:site_name" content="Collective Campus">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What we found before you hired us: a 14-defect live audit of collectivecampus.io">
+<meta name="twitter:description" content="You mentioned three issues. We documented fourteen — with the exact evidence from the live DOM, and a migration plan that needs zero redirects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Finding 07 on the live site: script[type="application/ld+json"] → 0 results, sitewide.
+     This is what the fix looks like. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://collectivecampus.io/audit#article",
+      "headline": "What we found before you hired us: a 14-defect live audit of collectivecampus.io",
+      "description": "An independent technical and strategic audit of collectivecampus.io, crawled live on 15 July 2026. Fourteen verified defects, a seven-step migration and traffic-protection plan requiring zero redirects, and the case for structured data in AI-driven search.",
+      "datePublished": "2026-07-15",
+      "dateModified": "2026-07-15",
+      "author": { "@type": "Organization", "name": "Xandrov Labs" },
+      "publisher": { "@type": "Organization", "name": "Xandrov Labs" },
+      "about": { "@type": "Organization", "name": "Collective Campus", "url": "https://collectivecampus.io/" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://collectivecampus.io/audit" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://collectivecampus.io/audit#breadcrumbs",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://collectivecampus.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Site audit", "item": "https://collectivecampus.io/audit" }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============ SHARED DESIGN TOKENS — verbatim per brief §7 ============ */
+:root{
+  /* brand — extracted from live collectivecampus.io */
+  --teal:#22A896; --teal-600:#1B8A7B; --teal-050:#EAF7F5;
+  --navy:#222B38; --navy-800:#2C3745; --navy-600:#3B444B;
+  --ink:#1A2029; --body:#4B545F; --muted:#82919D;
+  --paper:#FFFFFF; --paper-alt:#F7F9FA; --line:#E3E8EC;
+  --radius:14px; --radius-sm:8px;
+  --maxw:1180px;
+  --step--1:0.9375rem; --step-0:1.0625rem; --step-1:1.25rem;
+  --step-2:1.75rem; --step-3:2.25rem; --step-4:3rem; --step-5:3.75rem;
+  --font-display:'Archivo',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+}
+/* supplementary — derived tints/semantic colours for AA contrast; not brand overrides */
+:root{
+  --teal-300:#63C6B7;            /* teal legible on navy at small sizes */
+  --mono:ui-monospace,'Cascadia Code','SF Mono',Menlo,Consolas,monospace;
+  --sev-critical:#D92D20; --sev-critical-ink:#912018; --sev-critical-050:#FEF3F2; --sev-critical-line:#F3B6B0;
+  --sev-high:#F79009;     --sev-high-ink:#93370D;     --sev-high-050:#FFFAEB;     --sev-high-line:#F5D08C;
+  --sev-medium:#82919D;   --sev-medium-ink:#3B444B;   --sev-medium-050:#F0F3F5;   --sev-medium-line:#D5DCE1;
+  --sev-strategic:#22A896;--sev-strategic-ink:#222B38;--sev-strategic-050:#EAF7F5;--sev-strategic-line:#A9DED6;
+}
+
+/* ============ Base ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body);
+  font-size:var(--step-0);          /* 17px — the live site ships Arial 14px (finding 10) */
+  line-height:1.65;
+  color:var(--body);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);line-height:1.15;letter-spacing:-0.01em}
+p{max-width:70ch}
+a{color:var(--teal-600)}
+a:hover{color:var(--navy)}
+code{
+  font-family:var(--mono);
+  font-size:0.875em;
+  background:var(--paper-alt);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:0.1em 0.35em;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+:focus-visible{outline:3px solid var(--teal-600);outline-offset:2px;border-radius:2px}
+.dark :focus-visible{outline-color:#FFFFFF}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.skip-link{
+  position:absolute;left:-999px;top:0;z-index:100;
+  background:var(--navy);color:#fff;padding:0.75rem 1.25rem;border-radius:0 0 var(--radius-sm) 0;
+  font-weight:600;text-decoration:none;
+}
+.skip-link:focus{left:0}
+.eyebrow{
+  display:flex;align-items:center;gap:0.6rem;
+  font-family:var(--font-display);font-weight:600;font-size:0.8125rem;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--navy-600);
+}
+.eyebrow::before{content:"";width:1.75rem;height:3px;background:var(--teal);border-radius:2px;flex:none}
+.dark .eyebrow{color:rgba(255,255,255,0.85)}
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font:600 1rem/1 var(--font-body);
+  padding:.95rem 1.55rem;border-radius:var(--radius-sm);
+  text-decoration:none;border:1px solid transparent;cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;
+}
+.btn-primary{background:var(--teal);color:var(--navy)}
+.btn-primary:hover{background:var(--navy);color:#fff}
+.dark .btn-primary:hover{background:#fff;color:var(--navy)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--navy);color:var(--navy)}
+.dark .btn-ghost{color:#fff;border-color:rgba(255,255,255,0.35)}
+.dark .btn-ghost:hover{border-color:#fff;color:#fff}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+
+/* ============================================================
+   HEADER / NAV — identical markup across all three pages
+   ============================================================ */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:1rem;max-width:var(--maxw);margin-inline:auto;padding:.85rem clamp(1.25rem,4vw,2.5rem);position:relative}
+.logo{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);font:700 .92rem/1.15 var(--font-display);letter-spacing:.14em}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--navy);position:relative;flex:none}
+.logo-mark::after{content:"";position:absolute;right:6px;bottom:6px;width:11px;height:11px;border-radius:3px;background:var(--teal)}
+.logo span{display:block}
+/* self-contained: shared nav/footer must not depend on the host page's reset */
+.nav-menu,.nav-menu ul,.dd,.dd-mega ul,.f-grid ul,.f-bottom ul{list-style:none}
+
+.nav-menu{display:none;align-items:center;gap:.15rem;margin-left:auto}
+.nav-top{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font:500 .95rem/1 var(--font-body);color:var(--ink);
+  background:none;border:0;padding:.65rem .8rem;border-radius:var(--radius-sm);cursor:pointer;
+}
+.nav-top:hover{background:var(--paper-alt);color:var(--teal-text)}
+.chev{width:10px;height:10px;flex:none;transition:transform .15s ease}
+.has-dd.open > .nav-top .chev{transform:rotate(180deg)}
+
+.dd{
+  display:none;position:absolute;top:calc(100% + 8px);left:0;
+  min-width:300px;background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--radius-sm);box-shadow:0 20px 44px rgba(26,32,41,.14);
+  padding:.6rem;z-index:60;
+}
+.dd a{display:block;padding:.55rem .8rem;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.95rem}
+.dd a:hover{background:var(--teal-050);color:var(--teal-text)}
+.dd-right{left:auto;right:0}
+.dd-mega{min-width:620px;max-width:min(660px,calc(100vw - 2rem));left:50%;transform:translateX(-50%);grid-template-columns:1fr 1fr;gap:.25rem 1rem;padding:1rem}
+.dd-label{font:600 .72rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text);padding:.5rem .8rem .35rem}
+
+.nav-phone{display:none;font:600 .95rem var(--font-body);color:var(--ink);text-decoration:none;white-space:nowrap;padding:.5rem .25rem}
+.nav-phone:hover{color:var(--teal-text)}
+.nav-cta{padding:.7rem 1.15rem;font-size:.92rem;margin-left:auto}
+
+.nav-toggle{
+  display:inline-flex;flex-direction:column;justify-content:center;gap:5px;
+  width:44px;height:44px;padding:10px;background:none;border:1px solid var(--line);
+  border-radius:var(--radius-sm);cursor:pointer;
+}
+.nav-toggle span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+body.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.nav-open .nav-toggle span:nth-child(2){opacity:0}
+body.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* mobile menu */
+@media (max-width:1079.98px){
+  .nav-cta{margin-left:auto}
+  .nav-menu{
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--paper);border-bottom:1px solid var(--line);
+    box-shadow:0 28px 44px rgba(26,32,41,.16);
+    padding:.5rem clamp(1.25rem,4vw,2.5rem) 1.75rem;
+    max-height:calc(100vh - 66px);overflow:auto;
+    flex-direction:column;align-items:stretch;gap:0;
+  }
+  body.nav-open .nav-menu{display:flex}
+  .nav-menu > li{border-bottom:1px solid var(--line)}
+  .nav-menu > li:last-child{border-bottom:0}
+  .nav-top{width:100%;justify-content:space-between;padding:.95rem 0;font-size:1.05rem;border-radius:0}
+  .nav-top:hover{background:none}
+  .dd,.dd-mega{position:static;min-width:0;max-width:none;width:auto;border:0;box-shadow:none;padding:0 0 1rem;transform:none}
+  .has-dd.open > .dd{display:block}
+  .has-dd.open > .dd-mega{display:grid;grid-template-columns:1fr}
+  .nav-mobile-extra{padding-top:1rem}
+  .nav-mobile-extra a{display:inline-flex;font-weight:600;color:var(--ink);text-decoration:none;padding:.5rem 0}
+}
+/* desktop menu */
+@media (min-width:1080px){
+  .nav-menu{display:flex}
+  .nav-toggle{display:none}
+  .has-dd{position:relative}
+  .has-dd:hover > .dd,.has-dd:focus-within > .dd,.has-dd.open > .dd{display:block}
+  .has-dd:hover > .dd-mega,.has-dd:focus-within > .dd-mega,.has-dd.open > .dd-mega{display:grid}
+  .nav-mobile-extra{display:none}
+}
+@media (min-width:1240px){
+  .nav-phone{display:inline-flex}
+}
+
+/* ============ Breadcrumb ============ */
+.breadcrumb{font-size:0.8125rem;letter-spacing:0.02em}
+.breadcrumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem}
+.breadcrumb a{color:rgba(255,255,255,0.78);text-decoration:none}
+.breadcrumb a:hover{color:#fff;text-decoration:underline}
+.breadcrumb li+li::before{content:"/";color:rgba(255,255,255,0.4);margin-right:0.5rem}
+.breadcrumb [aria-current]{color:#fff;font-weight:500}
+
+/* ============ Dark bands ============ */
+.dark{background:var(--navy);color:rgba(255,255,255,0.8)}
+.dark h1,.dark h2,.dark h3,.dark h4{color:#fff}
+.dark a{color:var(--teal-300)}
+.dark a:hover{color:#fff}
+.dark code{background:var(--navy-800);border-color:rgba(255,255,255,0.16);color:#fff}
+
+/* ============ Hero ============ */
+.hero{padding:2.25rem 0 4.5rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:clamp(2rem,5vw,4rem);align-items:start;margin-top:2.5rem}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:700;margin:1.1rem 0 1.25rem;max-width:16ch}
+.hero .lede{font-size:var(--step-1);line-height:1.6;max-width:52ch;color:rgba(255,255,255,0.85)}
+.hero .byline{margin-top:1.25rem;font-family:var(--mono);font-size:0.8125rem;color:rgba(255,255,255,0.62)}
+.stat-row{display:flex;flex-wrap:wrap;gap:2.25rem;margin-top:2.5rem}
+.stat .stat-n{font-family:var(--font-display);font-weight:700;font-size:var(--step-4);line-height:1;color:#fff;display:block}
+.stat .stat-n.accent{color:var(--teal-300)}
+.stat .stat-l{display:block;margin-top:0.4rem;font-size:0.875rem;color:rgba(255,255,255,0.72);max-width:12rem}
+.toc{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:2.5rem;list-style:none}
+.toc a{
+  display:inline-block;padding:0.45rem 0.95rem;border-radius:999px;
+  border:1px solid rgba(255,255,255,0.28);color:#fff;text-decoration:none;
+  font-size:0.875rem;font-weight:500;
+}
+.toc a:hover{border-color:var(--teal-300);color:var(--teal-300)}
+
+/* crawl terminal card — CSS only, no images */
+.crawlcard{
+  background:var(--navy-800);border:1px solid rgba(255,255,255,0.14);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,0.35);
+}
+.crawlcard-bar{
+  display:flex;align-items:center;gap:0.5rem;
+  padding:0.7rem 1rem;border-bottom:1px solid rgba(255,255,255,0.1);
+  font-family:var(--mono);font-size:0.75rem;color:rgba(255,255,255,0.62);
+}
+.crawlcard-bar .dots{display:flex;gap:0.35rem}
+.crawlcard-bar .dots i{width:0.6rem;height:0.6rem;border-radius:50%;background:rgba(255,255,255,0.22);display:block}
+.crawl-lines{list-style:none;padding:1.1rem 1.15rem 1.25rem;font-family:var(--mono);font-size:0.8125rem;line-height:1.7}
+.crawl-lines li{display:flex;gap:0.7rem;align-items:baseline;padding:0.15rem 0}
+.crawl-lines .cmd{color:rgba(255,255,255,0.9);padding-bottom:0.5rem}
+.crawl-lines .cmd::before{content:"$";color:var(--teal-300);margin-right:0.5rem}
+.crawl-lines .txt{color:rgba(255,255,255,0.82);overflow-wrap:anywhere}
+.pill{
+  flex:none;font-family:var(--mono);font-weight:600;font-size:0.6875rem;letter-spacing:0.08em;
+  padding:0.1rem 0.5rem;border-radius:4px;
+}
+.pill-ok{color:var(--teal-300);border:1px solid rgba(99,198,183,0.5)}
+.pill-fail{color:#FDA29B;border:1px solid rgba(253,162,155,0.5)}
+
+/* ============ Sections ============ */
+.section{padding:4.75rem 0}
+.section-head{max-width:46rem;margin-bottom:2.75rem}
+.section-head h2{font-size:clamp(1.7rem,3.2vw,var(--step-3));margin:0.9rem 0 1rem}
+.section-head p{font-size:var(--step-0)}
+.alt-band{background:var(--paper-alt)}
+
+/* ============ Findings ============ */
+.legend{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.75rem;margin-bottom:3rem;
+}
+.dist-bar{display:flex;height:0.8rem;border-radius:999px;overflow:hidden;min-width:0}
+.dist-bar span{display:block;height:100%}
+.dist-legend{display:flex;flex-wrap:wrap;gap:1.1rem;margin-top:0.9rem;list-style:none;font-size:0.8125rem;font-weight:500;color:var(--navy-600)}
+.dist-legend .sw{display:inline-block;width:0.7rem;height:0.7rem;border-radius:3px;margin-right:0.4rem;vertical-align:-1px}
+.legend-note{font-size:0.875rem;color:var(--body);max-width:24rem}
+@media (max-width: 800px){.legend{grid-template-columns:1fr}}
+
+.sev-group{margin-bottom:3.5rem}
+.sev-group:last-child{margin-bottom:0}
+.sev-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.5rem 1rem;border-bottom:2px solid var(--ink);padding-bottom:0.8rem;margin-bottom:1.6rem}
+.sev-group-head h3{font-size:var(--step-1);text-transform:uppercase;letter-spacing:0.08em;display:flex;align-items:center;gap:0.6rem}
+.sev-group-head .count{font-family:var(--mono);font-size:0.875rem;color:var(--body)}
+.sev-group-head .desc{font-size:0.9375rem;color:var(--body);margin-left:auto}
+@media (max-width: 800px){.sev-group-head .desc{margin-left:0;width:100%}}
+
+.findings-grid{display:grid;gap:1.4rem}
+.findings-grid.two-col{grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+
+.finding{
+  background:var(--paper);border:1px solid var(--line);border-left-width:5px;
+  border-radius:var(--radius);padding:1.6rem 1.75rem;min-width:0;
+}
+.finding.sev-critical{border-left-color:var(--sev-critical)}
+.finding.sev-high{border-left-color:var(--sev-high)}
+.finding.sev-medium{border-left-color:var(--sev-medium)}
+.finding.sev-strategic{border-left-color:var(--sev-strategic)}
+.finding-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;margin-bottom:0.9rem}
+.finding h4{font-size:var(--step-1);margin-bottom:0.75rem;letter-spacing:0}
+.fnum{margin-left:auto;font-family:var(--mono);font-size:0.8125rem;font-weight:600;color:var(--muted)}
+
+.chip{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  font-family:var(--font-body);font-weight:600;font-size:0.75rem;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:0.28rem 0.7rem;border-radius:999px;border:1px solid;
+}
+.chip svg{flex:none}
+.chip-critical{background:var(--sev-critical-050);color:var(--sev-critical-ink);border-color:var(--sev-critical-line)}
+.chip-high{background:var(--sev-high-050);color:var(--sev-high-ink);border-color:var(--sev-high-line)}
+.chip-medium{background:var(--sev-medium-050);color:var(--sev-medium-ink);border-color:var(--sev-medium-line)}
+.chip-strategic{background:var(--sev-strategic-050);color:var(--sev-strategic-ink);border-color:var(--sev-strategic-line)}
+
+.ftag{
+  display:inline-flex;align-items:center;
+  font-size:0.75rem;font-weight:600;letter-spacing:0.02em;
+  padding:0.28rem 0.7rem;border-radius:999px;
+}
+.ftag-known{background:var(--navy);color:#fff}
+.ftag-new{background:var(--teal-050);color:var(--navy);border:1px solid var(--sev-strategic-line)}
+
+.fevidence{
+  background:var(--paper-alt);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:1rem 1.15rem;margin:0.25rem 0 1rem;
+}
+.fevidence .fev-label{
+  display:block;font-family:var(--font-display);font-weight:600;font-size:0.6875rem;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--navy-600);margin-bottom:0.45rem;
+}
+.fevidence p{font-size:var(--step--1);max-width:none}
+.fevidence code{background:#fff}
+.ffix{font-size:var(--step--1);display:flex;gap:0.6rem;align-items:baseline}
+.ffix .ffix-label{
+  flex:none;font-family:var(--font-display);font-weight:700;font-size:0.6875rem;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--navy);
+  border-bottom:2px solid var(--teal);padding-bottom:0.1rem;
+}
+.ffix p{max-width:none}
+
+/* ============ Migration plan ============ */
+.steps{list-style:none;counter-reset:step;max-width:52rem}
+.steps>li{
+  counter-increment:step;position:relative;
+  padding:0 0 2.4rem 4.4rem;
+}
+.steps>li::before{
+  content:counter(step,decimal-leading-zero);
+  position:absolute;left:0;top:-0.2rem;
+  font-family:var(--font-display);font-weight:700;font-size:1.05rem;
+  color:var(--teal-300);
+  width:2.9rem;height:2.9rem;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.25);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--navy-800);
+}
+.steps>li::after{
+  content:"";position:absolute;left:1.45rem;top:2.9rem;bottom:0.3rem;width:1px;
+  background:rgba(255,255,255,0.18);
+}
+.steps>li:last-child{padding-bottom:0}
+.steps>li:last-child::after{display:none}
+.steps h3{font-size:var(--step-1);margin-bottom:0.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.7rem}
+.steps p{color:rgba(255,255,255,0.8);font-size:var(--step--1);max-width:60ch}
+.badge-zero{
+  display:inline-flex;align-items:center;
+  font-family:var(--font-display);font-weight:700;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;
+  background:var(--teal);color:var(--navy);border-radius:999px;padding:0.3rem 0.8rem;
+}
+.callout{
+  margin-top:0.9rem;padding:0.9rem 1.15rem;
+  border-left:3px solid var(--teal);background:var(--navy-800);border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  color:#fff !important;font-weight:500;
+}
+
+/* ============ AI search ============ */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.4rem;margin-bottom:2.5rem}
+.compare-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.75rem}
+.compare-card h3{font-size:var(--step-1);margin-bottom:0.4rem}
+.compare-card .sub{font-size:0.875rem;color:var(--body);margin-bottom:1rem}
+.compare-card ul{list-style:none}
+.compare-card li{
+  padding:0.5rem 0 0.5rem 1.6rem;position:relative;font-size:var(--step--1);
+  border-top:1px solid var(--line);
+}
+.compare-card li:first-child{border-top:0}
+.compare-card li::before{
+  content:"";position:absolute;left:0;top:0.95rem;width:0.65rem;height:0.65rem;border-radius:2px;
+}
+.compare-card.google li::before{background:var(--muted)}
+.compare-card.llm li::before{background:var(--teal)}
+.fact-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:1.4rem;margin-bottom:2.5rem}
+.fact-tile{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.5rem;text-align:left;
+}
+.fact-tile .n{font-family:var(--font-display);font-weight:700;font-size:var(--step-3);color:var(--navy);display:block;line-height:1.1}
+.fact-tile .l{display:block;margin-top:0.35rem;font-size:0.8438rem;color:var(--body)}
+.ai-close{max-width:46rem}
+.ai-close p+p{margin-top:1rem}
+
+/* ============ Timeline ============ */
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.4rem;counter-reset:phase}
+.phase{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.6rem;counter-increment:phase;position:relative;
+}
+.phase::before{
+  content:"Phase " counter(phase);
+  display:block;font-family:var(--mono);font-size:0.75rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--teal-600);margin-bottom:0.7rem;
+}
+.phase h3{font-size:var(--step-1);margin-bottom:0.35rem}
+.phase .range{
+  display:inline-block;font-family:var(--mono);font-size:0.75rem;font-weight:600;
+  background:var(--paper-alt);border:1px solid var(--line);border-radius:999px;
+  padding:0.2rem 0.7rem;color:var(--navy-600);margin-bottom:0.9rem;
+}
+.phase ul{list-style:none}
+.phase li{padding:0.35rem 0 0.35rem 1.3rem;position:relative;font-size:0.9063rem}
+.phase li::before{content:"";position:absolute;left:0;top:0.85rem;width:0.5rem;height:2px;background:var(--teal-600)}
+.phase-note{margin-top:1.6rem;font-size:0.875rem;color:var(--body)}
+
+/* ============ CTA band ============ */
+.cta-band{text-align:center;padding:5rem 0}
+.cta-band h2{font-size:clamp(1.7rem,3.2vw,var(--step-3));max-width:24ch;margin:0.9rem auto 1.1rem}
+.cta-band p{margin:0 auto 2rem;max-width:52ch;color:rgba(255,255,255,0.8)}
+.cta-band .eyebrow{justify-content:center}
+.cta-band .eyebrow::before{display:none}
+.cta-actions{display:flex;flex-wrap:wrap;gap:0.9rem;justify-content:center}
+
+/* ============================================================
+   FOOTER — identical markup across all three pages
+   ============================================================ */
+.site-footer{background:var(--footer-bg);color:#C3CDD6;font-size:var(--step--1)}
+.f-top{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;padding-block:2.5rem 2rem;border-bottom:1px solid rgba(255,255,255,.09)}
+.f-brand{display:flex;align-items:center;gap:.65rem;color:#fff;font:700 .92rem/1.15 var(--font-display);letter-spacing:.14em;text-decoration:none}
+.f-tagline{font:700 .9rem/1 var(--font-display);letter-spacing:.22em;color:var(--teal)}
+.f-phone{color:#fff;font-weight:600;text-decoration:none}
+.f-phone:hover{color:var(--teal-200)}
+.f-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding-block:2.5rem}
+@media (max-width:920px){.f-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.f-grid{grid-template-columns:1fr}}
+.f-col h3{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:#8FA0AD;margin-bottom:.9rem}
+.f-col h4{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:#8FA0AD;margin:1.1rem 0 .5rem}
+.f-col li{margin-bottom:.45rem}
+.f-col a{color:#C3CDD6;text-decoration:none}
+.f-col a:hover{color:#fff;text-decoration:underline}
+.f-bottom{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;justify-content:space-between;padding-block:1.5rem 2rem;border-top:1px solid rgba(255,255,255,.09)}
+.f-bottom ul{display:flex;flex-wrap:wrap;gap:1.5rem}
+.f-bottom a{color:#C3CDD6;text-decoration:none}
+.f-bottom a:hover{color:#fff;text-decoration:underline}
+.f-credit{color:#8FA0AD}
+
+/* ============ Hero responsive ============ */
+@media (max-width: 980px){
+  .hero-grid{grid-template-columns:1fr}
+  .stat-row{gap:1.75rem}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ======= NAV — identical across all three prototype pages, built from the proposed IA. Every URL already exists on the live site. ======= -->
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="logo" href="/" aria-label="Collective Campus — home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span>COLLECTIVE<br>CAMPUS</span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="nav-menu" id="nav-menu">
+        <li class="has-dd">
+          <button class="nav-top" type="button" aria-expanded="false" aria-controls="dd-ai">
+            AI &amp; Automation
+            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dd" id="dd-ai">
+            <li><a href="/process-audit-ai-strategy-collective-campus">Process Audit &amp; AI Strategy</a></li>
+            <li><a href="/workflow-automation-ai-collective-campus">Workflow Automation</a></li>
+            <li><a href="/ai-skills-training-and-workshops-for-teams-collective-campus">AI Training</a></li>
+            <li><a href="/innovate/ai-strategy">AI Strategy</a></li>
+          </ul>
+        </li>
+        <li class="has-dd">
+          <button class="nav-top" type="button" aria-expanded="false" aria-controls="dd-innovation">
+            Innovation &amp; Training
+            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <!-- Mega menu. Live-site fixes: "Web3 Strategy" pointed at /innovate/ai-strategy and
+               "Public Sector Innovation" at /legal-services — both mis-links removed.
+               The stale "Remote working COVID-19" nav item is retired. -->
+          <div class="dd dd-mega" id="dd-innovation">
+            <div class="dd-group">
+              <p class="dd-label">Innovation programs</p>
+              <ul>
+                <li><a href="/innovate/corporate-accelerator">Corporate Accelerators</a></li>
+                <li><a href="/innovate/corporate-startup-partnerships">Corporate Startup Partnerships</a></li>
+                <li><a href="/innovate/corporate-hackathons">Corporate Hackathons</a></li>
+                <li><a href="/innovate/innovation-culture-change">Innovation Culture Change</a></li>
+                <li><a href="/innovate/growth-strategy">Growth Strategy</a></li>
+                <li><a href="/legal-services">Legal Academy</a></li>
+              </ul>
+            </div>
+            <div class="dd-group">
+              <p class="dd-label">Training &amp; keynotes</p>
+              <ul>
+                <li><a href="/training/agile">Agile</a></li>
+                <li><a href="/training/corporate-innovation">Corporate Innovation</a></li>
+                <li><a href="/training/customer-experience">Customer Experience</a></li>
+                <li><a href="/training/design-thinking">Design Thinking</a></li>
+                <li><a href="/training/digital-skills">Digital Skills</a></li>
+                <li><a href="/training/lean-startup">Lean Startup</a></li>
+                <li><a href="/training/productivity-training-consulting-4dayworkweek-6hourworkday">Productivity &amp; Time Management</a></li>
+                <li><a href="/corporate-innovation-keynote-speaker">Keynotes</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="has-dd">
+          <button class="nav-top" type="button" aria-expanded="false" aria-controls="dd-resources">
+            Resources
+            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dd dd-right" id="dd-resources">
+            <li><a href="/resources">All resources</a></li>
+            <li><a href="/blog">Articles</a></li>
+            <li><a href="/books">Ebooks</a></li>
+            <li><a href="/email-courses">Email courses</a></li>
+            <li><a href="/podcast">Podcast</a></li>
+            <li><a href="/tools">Tools</a></li>
+          </ul>
+        </li>
+        <li class="has-dd">
+          <button class="nav-top" type="button" aria-expanded="false" aria-controls="dd-company">
+            Company
+            <svg class="chev" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dd dd-right" id="dd-company">
+            <li><a href="/about">About us</a></li>
+            <li><a href="/work">Case studies</a></li>
+            <li><a href="/media">Media</a></li>
+            <li><a href="/join-our-team">Join our team</a></li>
+            <li><a href="/subscribe">Subscribe</a></li>
+            <li><a href="/contact">Contact us</a></li>
+          </ul>
+        </li>
+        <li class="nav-mobile-extra">
+          <a href="tel:1800577346">Call 1800&nbsp;577&nbsp;346</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Confirm which number is primary — nav and footer disagree -->
+    <a class="nav-phone" href="tel:1800577346">1800 577 346</a>
+    <!-- Live-site fix: "Contact us" linked to "#" in both nav and footer. Now a real link. -->
+    <a class="btn btn-primary nav-cta" href="/contact">Contact us</a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<noscript>
+<style>
+  .nav-toggle{display:none!important}
+  @media (max-width:1079.98px){
+    .nav-menu{display:flex!important;position:static;flex-direction:column;align-items:stretch;box-shadow:none;max-height:none}
+    .dd{display:block!important}
+    .dd-mega{display:grid!important;grid-template-columns:1fr}
+  }
+</style>
+</noscript>
+
+<main id="main">
+
+  <!-- ======= HERO ======= -->
+  <section class="hero dark">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">Site audit</span></li>
+        </ol>
+      </nav>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Site audit &middot; collectivecampus.io</p>
+          <h1>What we found before you hired us</h1>
+          <p class="lede">You asked for a renovation that doesn&rsquo;t risk the rankings a decade of work has earned. So before writing a word of proposal, we crawled the live site. Your brief mentioned three issues. We documented fourteen.</p>
+          <p class="byline">Prototype audit by Xandrov Labs &middot; live DOM crawl, 15 July 2026</p>
+          <div class="stat-row">
+            <div class="stat"><span class="stat-n">3</span><span class="stat-l">issues you told us about</span></div>
+            <div class="stat"><span class="stat-n">14</span><span class="stat-l">defects verified in the live DOM</span></div>
+            <div class="stat"><span class="stat-n accent">11</span><span class="stat-l">you&rsquo;re reading about here first</span></div>
+          </div>
+          <ul class="toc">
+            <li><a href="#findings">The 14 findings</a></li>
+            <li><a href="#migration">Traffic-protection plan</a></li>
+            <li><a href="#ai-search">AI search vs Google</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+          </ul>
+        </div>
+        <div class="crawlcard">
+          <div class="crawlcard-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>crawl &mdash; collectivecampus.io</span>
+          </div>
+          <ul class="crawl-lines">
+            <li class="cmd">crawl https://collectivecampus.io &middot; 2026-07-15</li>
+            <li><span class="pill pill-ok">OK</span><span class="txt">200 &mdash; homepage responds, rendered DOM captured</span></li>
+            <li><span class="pill pill-fail">FAIL</span><span class="txt">h1 elements: 3 &mdash; expected 1</span></li>
+            <li><span class="pill pill-fail">FAIL</span><span class="txt">script[type="application/ld+json"]: 0 found</span></li>
+            <li><span class="pill pill-fail">FAIL</span><span class="txt">images with alt text: 0 of 44</span></li>
+            <li><span class="pill pill-fail">FAIL</span><span class="txt">"Featured In" hrefs broken: 3 of 7</span></li>
+            <li><span class="pill pill-fail">FAIL</span><span class="txt">nav "Contact us" &rarr; href="#"</span></li>
+            <li><span class="pill pill-fail">FAIL</span><span class="txt">typefaces requested: ~11</span></li>
+            <li><span class="pill pill-fail">FAIL</span><span class="txt">template component detected: nav-link-n7 / flowbase.png</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FINDINGS ======= -->
+  <section class="section alt-band" id="findings">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Part one</p>
+        <h2>The findings</h2>
+        <p>Every finding below quotes its evidence directly from the rendered DOM &mdash; class names, hrefs, computed styles. Precision is the point: vague findings are guesses; exact findings are a crawl.</p>
+      </div>
+
+      <div class="legend">
+        <div>
+          <div class="dist-bar" role="img" aria-label="Severity distribution: 4 critical, 5 high, 4 medium, 1 strategic">
+            <span style="width:28.6%;background:var(--sev-critical)"></span>
+            <span style="width:35.7%;background:var(--sev-high)"></span>
+            <span style="width:28.6%;background:var(--sev-medium)"></span>
+            <span style="width:7.1%;background:var(--sev-strategic)"></span>
+          </div>
+          <ul class="dist-legend">
+            <li><span class="sw" style="background:var(--sev-critical)" aria-hidden="true"></span>Critical &mdash; 4</li>
+            <li><span class="sw" style="background:var(--sev-high)" aria-hidden="true"></span>High &mdash; 5</li>
+            <li><span class="sw" style="background:var(--sev-medium)" aria-hidden="true"></span>Medium &mdash; 4</li>
+            <li><span class="sw" style="background:var(--sev-strategic)" aria-hidden="true"></span>Strategic &mdash; 1</li>
+          </ul>
+        </div>
+        <p class="legend-note">Findings marked <strong>&ldquo;You reported this&rdquo;</strong> were in your brief. The other eleven are new.</p>
+      </div>
+
+      <!-- ---- CRITICAL ---- -->
+      <div class="sev-group">
+        <div class="sev-group-head">
+          <h3><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><polygon points="5,0.5 9.5,9.5 0.5,9.5" fill="var(--sev-critical)"/></svg>Critical</h3>
+          <span class="count">4 findings</span>
+          <span class="desc">Broken conversion paths, a live typo, zero machine-readable identity.</span>
+        </div>
+        <div class="findings-grid">
+
+          <article class="finding sev-critical" id="f01">
+            <div class="finding-meta">
+              <span class="chip chip-critical"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><polygon points="5,0.5 9.5,9.5 0.5,9.5" fill="currentColor"/></svg>Critical</span>
+              <span class="ftag ftag-known">You reported this</span>
+              <span class="fnum">01 / 14</span>
+            </div>
+            <h4>A second, unrelated template navbar ships on every page</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p>Two dropdowns of <code>Link 1 / Link 2 / Link 3</code>, a <code>Pricing</code> item and a <code>Sign In</code> button &mdash; all resolving to <code>href="#"</code> &mdash; render alongside the real navigation. The CSS classes are <code>nav-link-n7</code>, <code>button-n7</code> and <code>logo-block-n7</code>, and <code>flowbase.png</code> is still being requested: a leftover Flowbase/Webflow template component, live in production.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>Delete the orphaned component and its assets. One deliberate navigation &mdash; the one at the top of this page &mdash; replaces it.</p>
+          </article>
+
+          <article class="finding sev-critical" id="f02">
+            <div class="finding-meta">
+              <span class="chip chip-critical"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><polygon points="5,0.5 9.5,9.5 0.5,9.5" fill="currentColor"/></svg>Critical</span>
+              <span class="ftag ftag-new">New &mdash; found in our crawl</span>
+              <span class="fnum">02 / 14</span>
+            </div>
+            <h4>A typo is live inside a top-level heading: &ldquo;OIUR MISSION&rdquo;</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p><code>&lt;h1&gt;OIUR MISSION&lt;/h1&gt;</code> &mdash; on the homepage today. It should read &ldquo;OUR MISSION&rdquo;, and it sits in one of three <code>&lt;h1&gt;</code> elements on the page (see finding 06). Mission statements are exactly what LLMs quote when asked &ldquo;who is Collective Campus?&rdquo;</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>&ldquo;OUR MISSION&rdquo;, spelled correctly and demoted to a section heading under a single page H1 &mdash; already done on the prototype homepage.</p>
+          </article>
+
+          <article class="finding sev-critical" id="f04">
+            <div class="finding-meta">
+              <span class="chip chip-critical"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><polygon points="5,0.5 9.5,9.5 0.5,9.5" fill="currentColor"/></svg>Critical</span>
+              <span class="ftag ftag-known">You reported this</span>
+              <span class="fnum">03 / 14</span>
+            </div>
+            <h4>&ldquo;Contact us&rdquo; is a dead link &mdash; in the nav and the footer</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p>&ldquo;Contact us&rdquo; resolves to <code>href="#"</code> in <strong>both</strong> the main navigation and the footer. The <code>/contact</code> page exists and works &mdash; but the two most-clicked conversion points on the site don&rsquo;t reach it. On a site whose job is inbound leads, the primary conversion path is broken.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>Every contact CTA points at the real <code>/contact</code>, and the phone number becomes tap-to-call. First thing we&rsquo;d ship.</p>
+          </article>
+
+          <article class="finding sev-critical" id="f07">
+            <div class="finding-meta">
+              <span class="chip chip-critical"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><polygon points="5,0.5 9.5,9.5 0.5,9.5" fill="currentColor"/></svg>Critical</span>
+              <span class="ftag ftag-new">New &mdash; found in our crawl</span>
+              <span class="fnum">04 / 14</span>
+            </div>
+            <h4>Zero structured data &mdash; not one JSON-LD block on the site</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p><code>script[type="application/ld+json"]</code> &rarr; <strong>0 results</strong>. No Organization, no Service, no Article, no FAQPage, no BreadcrumbList &mdash; nothing that tells Google or an LLM crawler, in machine-readable terms, who you are and what you sell. For a firm that ranks in AI search, this is the single biggest lever left unpulled.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>A sitewide schema layer: Organization + ContactPoint, Service per offer, Article on posts, FAQPage, BreadcrumbList. View Source on this page &mdash; the Article + BreadcrumbList markup it carries is the pattern.</p>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ---- HIGH ---- -->
+      <div class="sev-group">
+        <div class="sev-group-head">
+          <h3><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><polygon points="5,0.5 9.5,5 5,9.5 0.5,5" fill="var(--sev-high)"/></svg>High</h3>
+          <span class="count">5 findings</span>
+          <span class="desc">Signal dilution and credibility leaks.</span>
+        </div>
+        <div class="findings-grid two-col">
+
+          <article class="finding sev-high" id="f03">
+            <div class="finding-meta">
+              <span class="chip chip-high"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><polygon points="5,0.5 9.5,5 5,9.5 0.5,5" fill="currentColor"/></svg>High</span>
+              <span class="ftag ftag-known">You reported this</span>
+              <span class="fnum">05 / 14</span>
+            </div>
+            <h4>3 of 7 &ldquo;Featured In&rdquo; press links broken by a markdown paste artifact</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p>The news.com.au, Yahoo Finance and NZ Herald hrefs contain a literal <code>](</code> with the URL duplicated &mdash; e.g. <code>&hellip;4476cd](https://www.news.com.au/&hellip;</code>. Someone pasted markdown-formatted links, <code>[text](url)</code>, straight into Webflow&rsquo;s href field. 4 of 7 work.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>Restore the three correct destinations. We&rsquo;ve verified working URLs for all seven &mdash; HBR, WSJ and the rest &mdash; and wired them into the prototype homepage.</p>
+          </article>
+
+          <article class="finding sev-high" id="f05">
+            <div class="finding-meta">
+              <span class="chip chip-high"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><polygon points="5,0.5 9.5,5 5,9.5 0.5,5" fill="currentColor"/></svg>High</span>
+              <span class="ftag ftag-new">New &mdash; found in our crawl</span>
+              <span class="fnum">06 / 14</span>
+            </div>
+            <h4>Two nav items point at the wrong pages</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p><code>Web3 Strategy</code> &rarr; <code>/innovate/ai-strategy</code> &mdash; that&rsquo;s AI Strategy&rsquo;s URL. <code>Public Sector Innovation</code> &rarr; <code>/legal-services</code> &mdash; that&rsquo;s Legal Academy&rsquo;s URL. Two services silently deliver visitors to two different services.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>Relink to the intended pages, or retire the items. The proposed IA resolves both deliberately instead of leaving them pointing at siblings.</p>
+          </article>
+
+          <article class="finding sev-high" id="f06">
+            <div class="finding-meta">
+              <span class="chip chip-high"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><polygon points="5,0.5 9.5,5 5,9.5 0.5,5" fill="currentColor"/></svg>High</span>
+              <span class="ftag ftag-new">New &mdash; found in our crawl</span>
+              <span class="fnum">07 / 14</span>
+            </div>
+            <h4>The homepage has three &lt;h1&gt; elements</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p>Three top-level headings render at once: <code>Unlock Efficiency and Growth with AI &amp; Automation</code>, <code>OIUR MISSION</code> and <code>CASE STUDIES</code> &mdash; section labels marked up as H1s, splitting the page&rsquo;s topical signal three ways.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>One H1 per page; sections become H2s in a real outline. This page practices it &mdash; its only H1 is the title at the top.</p>
+          </article>
+
+          <article class="finding sev-high" id="f08">
+            <div class="finding-meta">
+              <span class="chip chip-high"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><polygon points="5,0.5 9.5,5 5,9.5 0.5,5" fill="currentColor"/></svg>High</span>
+              <span class="ftag ftag-new">New &mdash; found in our crawl</span>
+              <span class="fnum">08 / 14</span>
+            </div>
+            <h4>44 of 44 images have an empty alt attribute</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p>Every <code>&lt;img&gt;</code> on the homepage &mdash; 44 of 44 &mdash; ships <code>alt=""</code>. 100%. An accessibility failure, and every client logo, case study and press badge is invisible to crawlers and screen readers alike.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>Descriptive alt text on meaningful images; empty alt reserved for pure decoration. One editing pass in Webflow&rsquo;s asset panel.</p>
+          </article>
+
+          <article class="finding sev-high" id="f09">
+            <div class="finding-meta">
+              <span class="chip chip-high"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><polygon points="5,0.5 9.5,5 5,9.5 0.5,5" fill="currentColor"/></svg>High</span>
+              <span class="ftag ftag-new">New &mdash; found in our crawl</span>
+              <span class="fnum">09 / 14</span>
+            </div>
+            <h4>Roughly eleven typefaces load on a single page</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p>Google Fonts requests Montserrat, Changa One, Exo, Inconsolata, Bitter, Righteous, Adamina, Archivo and Poppins; Avenir Next LT Pro and &ldquo;The real magazine 1&rdquo; load on top. Core Web Vitals pay for every one, and the brand speaks in eleven voices.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>Two families: Archivo &mdash; already in your stack, so the thread to the old brand holds &mdash; plus Inter. Exactly what this prototype uses.</p>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ---- MEDIUM ---- -->
+      <div class="sev-group">
+        <div class="sev-group-head">
+          <h3><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4.5" fill="var(--sev-medium)"/></svg>Medium</h3>
+          <span class="count">4 findings</span>
+          <span class="desc">Polish and consistency debt.</span>
+        </div>
+        <div class="findings-grid two-col">
+
+          <article class="finding sev-medium" id="f10">
+            <div class="finding-meta">
+              <span class="chip chip-medium"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4.5" fill="currentColor"/></svg>Medium</span>
+              <span class="ftag ftag-new">New &mdash; found in our crawl</span>
+              <span class="fnum">10 / 14</span>
+            </div>
+            <h4>Body copy is Arial at 14px</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p><code>body { font-family: Arial; font-size: 14px }</code> &mdash; the computed default for body copy, below modern B2B readability norms.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>17px minimum with 1.6+ line-height. The paragraph you&rsquo;re reading right now is set that way.</p>
+          </article>
+
+          <article class="finding sev-medium" id="f11">
+            <div class="finding-meta">
+              <span class="chip chip-medium"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4.5" fill="currentColor"/></svg>Medium</span>
+              <span class="ftag ftag-new">New &mdash; found in our crawl</span>
+              <span class="fnum">11 / 14</span>
+            </div>
+            <h4>The same case study renders twice</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p>&ldquo;CORPORATE STARTUP PARTNERSHIP&rdquo; appears as two separate case-study cards on the homepage, with different links.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>Deduplicate, and surface distinct engagements from <code>/work</code> &mdash; the catalogue has more than enough to choose from.</p>
+          </article>
+
+          <article class="finding sev-medium" id="f12">
+            <div class="finding-meta">
+              <span class="chip chip-medium"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4.5" fill="currentColor"/></svg>Medium</span>
+              <span class="ftag ftag-new">New &mdash; found in our crawl</span>
+              <span class="fnum">12 / 14</span>
+            </div>
+            <h4>The nav and the footer disagree on your phone number</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p>The nav shows <code>1800 577 346</code> (<code>tel:1800577346</code>); the footer shows <code>+61 433 261 580</code>. Two numbers in one DOM damages NAP consistency &mdash; the name/address/phone signal local SEO and AI answers rely on when quoting your details.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>One canonical number everywhere, echoed in Organization schema. Which one wins is your call &mdash; this prototype uses the 1800 number pending confirmation.</p>
+          </article>
+
+          <article class="finding sev-medium" id="f13">
+            <div class="finding-meta">
+              <span class="chip chip-medium"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4.5" fill="currentColor"/></svg>Medium</span>
+              <span class="ftag ftag-new">New &mdash; found in our crawl</span>
+              <span class="fnum">13 / 14</span>
+            </div>
+            <h4>COVID-era content still sits in the primary nav</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p>&ldquo;Remote working COVID-19&rdquo; (<code>/training/remote-working-webinar-covid19</code>) is still a primary nav item, and &ldquo;Essential Cybersecurity Tips For 2024&rdquo; is featured as the latest article &mdash; in 2026.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>Retire stale items from the nav &mdash; the URLs stay live where they hold equity, just out of the shop window &mdash; and refresh the featured-content slot.</p>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ---- STRATEGIC ---- -->
+      <div class="sev-group">
+        <div class="sev-group-head">
+          <h3><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1" y="1" width="8" height="8" fill="var(--sev-strategic)"/></svg>Strategic</h3>
+          <span class="count">1 finding</span>
+          <span class="desc">The positioning question underneath all of it.</span>
+        </div>
+        <div class="findings-grid">
+
+          <article class="finding sev-strategic" id="f14">
+            <div class="finding-meta">
+              <span class="chip chip-strategic"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1" y="1" width="8" height="8" fill="currentColor"/></svg>Strategic</span>
+              <span class="ftag ftag-new">New &mdash; found in our crawl</span>
+              <span class="fnum">14 / 14</span>
+            </div>
+            <h4>The positioning split-brain: the H1 promises AI, the nav delivers 2018</h4>
+            <div class="fevidence">
+              <span class="fev-label">Evidence &mdash; live DOM, 15 Jul 2026</span>
+              <p>The <code>&lt;title&gt;</code>, meta description, hero and mission copy are 100% AI automation. The navigation is 100% legacy corporate innovation &mdash; the full &ldquo;Innovate&rdquo; tree. This is the &ldquo;one foot in each world&rdquo; problem you described, and it&rsquo;s visible in the markup itself.</p>
+            </div>
+            <p class="ffix"><span class="ffix-label">The fix</span>Two co-equal pillars under one promise. The through-line: you&rsquo;ve spent ten years teaching organisations to change &mdash; AI is what changed. The legacy line isn&rsquo;t an embarrassment to bury; it&rsquo;s the credibility that makes the AI offer believable. The proposed IA does this with <strong>zero redirects</strong>, because every URL it needs already exists &mdash; see <a href="#migration">the migration plan</a> below.</p>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======= MIGRATION PLAN ======= -->
+  <section class="section dark" id="migration">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Part two</p>
+        <h2>The migration &amp; traffic-protection plan</h2>
+        <p>Your stated fear is losing the Google rankings and AI-search citations the current site earns. The plan below makes that risk measurable first &mdash; then removes it. Seven steps, in the order they run.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Baseline everything, before any change</h3>
+          <p>A full crawl of the live site, a Search Console top-pages export, and AI-citation spot-checks in ChatGPT and Perplexity &mdash; captured before a single change ships.</p>
+          <p class="callout">You cannot prove you didn&rsquo;t lose traffic without a pre-change baseline. Most migration horror stories are unresolvable for exactly this reason.</p>
+        </li>
+        <li>
+          <h3>URL preservation is the default <span class="badge-zero">0 redirects required</span></h3>
+          <p>The proposed information architecture is built entirely from URLs that already exist on your site today &mdash; every service, training, resource and company page keeps its address. The nav restructure needs no redirects at all. Ranking equity doesn&rsquo;t move; it stays where it lives.</p>
+        </li>
+        <li>
+          <h3>Where a URL must change, it changes safely</h3>
+          <p>1:1 301 redirects only &mdash; no chains, no blanket redirect-to-home. Canonical tags audited page by page so the engine and the sitemap agree.</p>
+        </li>
+        <li>
+          <h3>High performers get handled with care</h3>
+          <p>Pages that already rank keep their <code>&lt;title&gt;</code>, H1 and core copy. A &ldquo;handle with care&rdquo; list is agreed with you before design begins &mdash; not discovered after launch.</p>
+        </li>
+        <li>
+          <h3>The schema layer is net-new upside</h3>
+          <p>You have zero JSON-LD today (finding 04 above), so there is nothing to migrate and everything to gain: Organization, Service, Article, FAQPage and BreadcrumbList markup, sitewide. Pure addition, zero risk.</p>
+        </li>
+        <li>
+          <h3>Staged, not risky</h3>
+          <p>The new build lives on a staging subdomain under <code>noindex</code> until launch &mdash; crawl-verified against the baseline before it&rsquo;s allowed to be seen.</p>
+        </li>
+        <li>
+          <h3>Watched after launch</h3>
+          <p>Launch-day and 30-day monitoring: Search Console coverage and impressions, the 404 log, rank tracking, and AI-citation re-checks against the step-one baseline. If anything moves, we see it while it&rsquo;s still fixable.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======= AI SEARCH ======= -->
+  <section class="section" id="ai-search">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Part three</p>
+        <h2>Why AI search differs from Google</h2>
+        <p>You rank in both today. Keeping the second one takes different work than the first one did.</p>
+      </div>
+      <div class="compare">
+        <div class="compare-card google">
+          <h3>Classic Google</h3>
+          <p class="sub">What a decade of authority buys</p>
+          <ul>
+            <li>Link equity and domain history carry enormous weight</li>
+            <li>Forgiving of messy markup if the backlinks are strong</li>
+            <li>Ranks pages &mdash; the click is the product</li>
+            <li>Your ten years of coverage and links is why you rank despite the defects above</li>
+          </ul>
+        </div>
+        <div class="compare-card llm">
+          <h3>LLM-driven search</h3>
+          <p class="sub">What ChatGPT and Perplexity reward</p>
+          <ul>
+            <li>Explicit, extractable, well-structured facts &mdash; schema, clean headings, FAQ blocks</li>
+            <li>Self-contained answers a model can lift and quote</li>
+            <li>Consistent name, address and phone across every mention</li>
+            <li>Cites sources it can parse and trust &mdash; the citation is the product</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fact-tiles">
+        <div class="fact-tile"><span class="n">0</span><span class="l">JSON-LD blocks on the entire site</span></div>
+        <div class="fact-tile"><span class="n">3</span><span class="l">H1 elements competing on one homepage</span></div>
+        <div class="fact-tile"><span class="n">0<span style="font-size:0.55em">&thinsp;of&thinsp;</span>44</span><span class="l">images with alt text</span></div>
+        <div class="fact-tile"><span class="n">2</span><span class="l">different phone numbers in one DOM</span></div>
+      </div>
+      <div class="ai-close">
+        <p>Measured against what LLM crawlers reward, today&rsquo;s page is hard to cite: no structured data to extract, a three-way-split heading signal, and forty-four images that say nothing. And the defects aren&rsquo;t just neutral &mdash; three broken press links and a placeholder template navbar actively erode the credibility signals a citation depends on. A crawler that lands on <code>Link 1 / Link 2 / Link 3</code> has reason to doubt everything else on the page.</p>
+        <p><strong>The upside is real:</strong> because none of this exists today, all of it is net-new gain. Same URLs, same copy where it already wins &mdash; plus a machine-readable layer that finally lets AI search quote you accurately.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= TIMELINE ======= -->
+  <section class="section alt-band" id="timeline">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Part four</p>
+        <h2>How the engagement would run</h2>
+        <p>Four phases, each gated on the one before it. Ranges below are indicative until discovery confirms scope &mdash; we don&rsquo;t do fake precision.</p>
+      </div>
+      <!-- Illustrative — confirm with client -->
+      <div class="phases">
+        <div class="phase">
+          <h3>Discovery &amp; audit</h3>
+          <span class="range">~1&ndash;2 weeks</span>
+          <ul>
+            <li>Baseline crawl + Search Console export</li>
+            <li>AI-citation spot-checks recorded</li>
+            <li>&ldquo;Handle with care&rdquo; page list agreed</li>
+            <li>IA and positioning sign-off</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <h3>Design</h3>
+          <span class="range">~2&ndash;3 weeks</span>
+          <ul>
+            <li>Design system: two typefaces, your teal and navy</li>
+            <li>Key page designs on real copy</li>
+            <li>Accessibility checked at the design stage</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <h3>Build</h3>
+          <span class="range">~3&ndash;4 weeks</span>
+          <ul>
+            <li>Webflow build on preserved URLs</li>
+            <li>Schema layer shipped sitewide</li>
+            <li>Staged on a subdomain, <code>noindex</code> until launch</li>
+            <li>Crawl-verified against the baseline</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <h3>Launch + monitoring</h3>
+          <span class="range">Launch day + 30 days</span>
+          <ul>
+            <li>Go-live with verified indexation</li>
+            <li>GSC coverage &amp; impressions watched</li>
+            <li>404 log and rank tracking</li>
+            <li>AI-citation re-checks vs baseline</li>
+          </ul>
+        </div>
+      </div>
+      <p class="phase-note">Ranges are indicative and confirmed after discovery. <!-- Illustrative — confirm with client --></p>
+    </div>
+  </section>
+
+  <!-- ======= CTA ======= -->
+  <section class="cta-band dark">
+    <div class="wrap">
+      <p class="eyebrow">Next step</p>
+      <h2>Fourteen findings from one crawl &mdash; before any engagement</h2>
+      <p>That&rsquo;s the level of care your rankings would get for the duration. The homepage and service-page prototypes show the same diligence applied to design.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/contact">Contact us</a>
+        <a class="btn btn-ghost" href="tel:1800577346">1800 577 346</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======= FOOTER — identical across all three prototype pages ======= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-top">
+      <a class="f-brand" href="/" aria-label="Collective Campus — home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>COLLECTIVE<br>CAMPUS</span>
+      </a>
+      <p class="f-tagline">INNOVATE OR DIE</p>
+      <!-- Confirm which number is primary — nav and footer disagree -->
+      <a class="f-phone" href="tel:1800577346">1800 577 346</a>
+    </div>
+
+    <div class="f-grid">
+      <div class="f-col">
+        <h3>AI &amp; Automation</h3>
+        <ul>
+          <li><a href="/process-audit-ai-strategy-collective-campus">Process Audit &amp; AI Strategy</a></li>
+          <li><a href="/workflow-automation-ai-collective-campus">Workflow Automation</a></li>
+          <li><a href="/ai-skills-training-and-workshops-for-teams-collective-campus">AI Training</a></li>
+          <li><a href="/innovate/ai-strategy">AI Strategy</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Innovation &amp; Training</h3>
+        <ul>
+          <li><a href="/innovate/corporate-accelerator">Corporate Accelerators</a></li>
+          <li><a href="/innovate/corporate-startup-partnerships">Corporate Startup Partnerships</a></li>
+          <li><a href="/innovate/corporate-hackathons">Corporate Hackathons</a></li>
+          <li><a href="/innovate/innovation-culture-change">Innovation Culture Change</a></li>
+          <li><a href="/innovate/growth-strategy">Growth Strategy</a></li>
+          <li><a href="/legal-services">Legal Academy</a></li>
+          <li><a href="/corporate-innovation-keynote-speaker">Keynotes</a></li>
+        </ul>
+        <h4>Training</h4>
+        <ul>
+          <li><a href="/training/agile">Agile</a></li>
+          <li><a href="/training/corporate-innovation">Corporate Innovation</a></li>
+          <li><a href="/training/customer-experience">Customer Experience</a></li>
+          <li><a href="/training/design-thinking">Design Thinking</a></li>
+          <li><a href="/training/digital-skills">Digital Skills</a></li>
+          <li><a href="/training/lean-startup">Lean Startup</a></li>
+          <li><a href="/training/productivity-training-consulting-4dayworkweek-6hourworkday">Productivity &amp; Time Management</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="/resources">All resources</a></li>
+          <li><a href="/blog">Articles</a></li>
+          <li><a href="/books">Ebooks</a></li>
+          <li><a href="/email-courses">Email courses</a></li>
+          <li><a href="/podcast">Podcast</a></li>
+          <li><a href="/tools">Tools</a></li>
+          <li><a href="/subscribe">Subscribe</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/work">Case studies</a></li>
+          <li><a href="/media">Media</a></li>
+          <li><a href="/join-our-team">Join our team</a></li>
+          <li><a href="/contact">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+      <p class="f-credit">&copy; 2026 Collective Campus &middot; Prototype by Xandrov Labs</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var body = document.body;
+  var toggle = document.querySelector(".nav-toggle");
+  var menu = document.getElementById("nav-menu");
+
+  /* Mobile menu */
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      var open = body.classList.toggle("nav-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  /* Dropdowns — hover/focus-within handled by CSS on desktop;
+     click/tap toggling here for touch and mobile accordion. */
+  var items = Array.prototype.slice.call(document.querySelectorAll(".has-dd"));
+
+  function closeAll(except) {
+    items.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove("open");
+      var b = li.querySelector(".nav-top");
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  items.forEach(function (li) {
+    var btn = li.querySelector(".nav-top");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var isOpen = li.classList.toggle("open");
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (isOpen) closeAll(li);
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t instanceof Element && !t.closest(".has-dd") && !t.closest(".nav-toggle")) {
+      closeAll(null);
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    closeAll(null);
+    if (body.classList.contains("nav-open")) {
+      body.classList.remove("nav-open");
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
