@@ -1,2 +1,5 @@
 Thumbs.db
 .DS_Store
+
+# Internal — pitch strategy notes, never publish to a client-visible repo
+PROPOSAL.md
